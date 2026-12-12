@@ -1,14 +1,30 @@
-import { ArrowLeft, ArrowUpRight, BookOpen, FileText, Github } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeftIcon, ArrowRightIcon, CodeRepoIcon, ExternalBoxIcon } from '../components/Icons';
 import { PageTransition } from '../components/PageTransition';
 import { pages } from '../data/pages';
 import { projects } from '../data/projects';
+import { getVisibleItems } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import NotFound from './NotFound';
 
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
-  const project = projects.find((p) => p.slug === slug && p.visible);
+  const visibleProjects = useMemo(() => getVisibleItems(projects), []);
+  const projectIndex = visibleProjects.findIndex((p) => p.slug === slug);
+  const project = projectIndex >= 0 ? visibleProjects[projectIndex] : undefined;
+
+  const [activeSectionId, setActiveSectionId] = useState('case-0');
+  const [indexOpen, setIndexOpen] = useState(() =>
+    typeof window !== 'undefined' ? !window.matchMedia('(max-width: 740px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 740px)');
+    const onChange = () => setIndexOpen(!mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useDocumentMeta({
     title: project ? project.title : pages.projectDetails.notFoundMeta.title,
@@ -24,161 +40,204 @@ export default function ProjectDetails() {
 
   const { caseStudy } = project;
   const titles = pages.projectDetails.sectionTitles;
+  const prevProject = projectIndex > 0 ? visibleProjects[projectIndex - 1] : null;
+  const nextProject =
+    projectIndex < visibleProjects.length - 1 ? visibleProjects[projectIndex + 1] : null;
 
-  const sections = [
-    { title: titles.overview, content: caseStudy.overview },
-    { title: titles.problemStatement, content: caseStudy.problemStatement },
-    { title: titles.motivation, content: caseStudy.motivation },
-    { title: titles.solution, content: caseStudy.solution },
+  const jumpItems = [
+    { id: 'case-0', label: titles.overview },
+    { id: 'case-1', label: titles.problemStatement },
+    { id: 'case-2', label: titles.motivation },
+    { id: 'case-3', label: titles.solution },
+    { id: 'case-4', label: titles.architecture },
+    { id: 'case-5', label: titles.technologyStack },
+    { id: 'case-6', label: titles.individualContribution },
+    { id: 'case-7', label: titles.implementation },
+    { id: 'case-8', label: titles.resultsAndLimitations },
   ];
+
+  const handleJump = (id: string) => {
+    setActiveSectionId(id);
+    if (window.matchMedia('(max-width: 740px)').matches) {
+      setIndexOpen(false);
+    }
+    const el = document.getElementById(id);
+    if (el) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  };
 
   return (
     <PageTransition>
-      <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{pages.projectDetails.backLabel}</span>
-        </Link>
+      <div className="view case-view" data-view={`/projects/${project.slug}`}>
+        <div className="editorial">
+          <div className="wrap">
+            <Link to="/projects" className="text-link back-link inline-action">
+              <ArrowLeftIcon />
+              {pages.projectDetails.backLabel}
+            </Link>
 
-        <header className="mt-6 border-b border-hairline pb-8">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-            <span className="border border-hairline bg-subtle px-2 py-0.5 text-secondary">
-              {project.category}
-            </span>
-            <span>{project.timeframe}</span>
-          </div>
-
-          <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {project.title}
-          </h1>
-
-          <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            {project.summary}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            {caseStudy.links.github && (
-              <a
-                href={caseStudy.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-hairline bg-surface px-4 py-2 font-mono text-xs text-ink transition-colors hover:border-strong"
-              >
-                <Github className="h-4 w-4 text-accent" aria-hidden="true" />
-                <span>GitHub Repository</span>
-              </a>
-            )}
-            {caseStudy.links.liveDemo && (
-              <a
-                href={caseStudy.links.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-4 py-2 font-mono text-xs text-white transition-colors hover:bg-accent-hover"
-              >
-                <span>Live Demo</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </header>
-
-        <div className="divide-y divide-hairline">
-          {sections.map((sec) => (
-            <section key={sec.title} className="py-8">
-              <h2 className="font-serif text-xl font-semibold text-ink">
-                {sec.title}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-secondary">
-                {sec.content}
-              </p>
-            </section>
-          ))}
-
-          {/* 5. Architecture */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.architecture}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-secondary">
-              {caseStudy.architecture}
-            </p>
-            {caseStudy.architectureDiagram && (
-              <div className="mt-5 border border-hairline bg-surface p-3">
-                <img
-                  src={caseStudy.architectureDiagram}
-                  alt={`${project.title} architecture diagram`}
-                  loading="lazy"
-                  className="w-full object-contain"
-                />
-              </div>
-            )}
-          </section>
-
-          {/* 6. Technology Stack */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.technologyStack}
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {caseStudy.technologyStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="border border-hairline bg-subtle px-2.5 py-1 font-mono text-xs text-secondary"
+            <header className="page-title">
+              <div>
+                <p className="mono">{project.category}</p>
+                <h1
+                  className={project.title.length > 18 ? 'long-title' : undefined}
+                  tabIndex={-1}
                 >
-                  {tech}
-                </span>
-              ))}
+                  {project.title}
+                </h1>
+              </div>
+              <p>{project.summary}</p>
+            </header>
+
+            <div className="case-topbar">
+              <div className="case-date">
+                <span className="mono">{pages.projectDetails.dateLabel}</span>
+                <p className="mono case-meta">{project.timeframe}</p>
+              </div>
+              <div className="case-top-actions">
+                {caseStudy.links.github && (
+                  <a
+                    href={caseStudy.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn primary"
+                  >
+                    {pages.projectDetails.viewRepoLabel}
+                    <ArrowRightIcon />
+                  </a>
+                )}
+                {caseStudy.links.liveDemo && (
+                  <a
+                    href={caseStudy.links.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn secondary"
+                  >
+                    {pages.projectDetails.visitLiveLabel}
+                    <ArrowRightIcon />
+                  </a>
+                )}
+              </div>
             </div>
-          </section>
 
-          {/* 7. Individual Contribution */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.individualContribution}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-secondary">
-              {caseStudy.individualContribution}
-            </p>
-          </section>
+            <div className="case-reading">
+              <aside className="case-sidebar">
+                <details
+                  aria-label="Case study sections"
+                  className="case-index"
+                  open={indexOpen}
+                  onToggle={(e) => setIndexOpen(e.currentTarget.open)}
+                >
+                  <summary>{pages.projectDetails.indexSummaryLabel}</summary>
+                  <div className="case-index-links">
+                    {jumpItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="case-jump"
+                        aria-current={activeSectionId === item.id ? 'location' : undefined}
+                        onClick={() => handleJump(item.id)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </details>
+              </aside>
 
-          {/* 8. Implementation */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.implementation}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-secondary">
-              {caseStudy.implementation}
-            </p>
-          </section>
+              <div className="case-study">
+                <section className="case-section">
+                  <h2 id="case-0" tabIndex={-1}>
+                    {titles.overview}
+                  </h2>
+                  <p>{caseStudy.overview}</p>
+                </section>
 
-          {/* 9. Results and Limitations */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.resultsAndLimitations}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-secondary">
-              {caseStudy.resultsAndLimitations}
-            </p>
-          </section>
+                <section className="case-section">
+                  <h2 id="case-1" tabIndex={-1}>
+                    {titles.problemStatement}
+                  </h2>
+                  <p>{caseStudy.problemStatement}</p>
+                </section>
 
-          {/* 10. Links */}
-          <section className="py-8">
-            <h2 className="font-serif text-xl font-semibold text-ink">
-              {titles.links}
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-4">
+                <section className="case-section">
+                  <h2 id="case-2" tabIndex={-1}>
+                    {titles.motivation}
+                  </h2>
+                  <p>{caseStudy.motivation}</p>
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-3" tabIndex={-1}>
+                    {titles.solution}
+                  </h2>
+                  <p>{caseStudy.solution}</p>
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-4" tabIndex={-1}>
+                    {titles.architecture}
+                  </h2>
+                  <p>{caseStudy.architecture}</p>
+                  {caseStudy.architectureDiagram && (
+                    <figure className="case-photo">
+                      <img
+                        src={caseStudy.architectureDiagram}
+                        alt={`${project.title} architecture diagram`}
+                        loading="lazy"
+                      />
+                    </figure>
+                  )}
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-5" tabIndex={-1}>
+                    {titles.technologyStack}
+                  </h2>
+                  <ul aria-label="Technology stack" className="taglist">
+                    {caseStudy.technologyStack.map((tech) => (
+                      <li key={tech} className="tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-6" tabIndex={-1}>
+                    {titles.individualContribution}
+                  </h2>
+                  <p>{caseStudy.individualContribution}</p>
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-7" tabIndex={-1}>
+                    {titles.implementation}
+                  </h2>
+                  <p>{caseStudy.implementation}</p>
+                </section>
+
+                <section className="case-section">
+                  <h2 id="case-8" tabIndex={-1}>
+                    {titles.resultsAndLimitations}
+                  </h2>
+                  <p>{caseStudy.resultsAndLimitations}</p>
+                </section>
+              </div>
+            </div>
+
+            <div className="actions case-actions">
               {caseStudy.links.github && (
                 <a
                   href={caseStudy.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:text-accent-hover"
+                  className="btn primary"
                 >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  <span>GitHub</span>
+                  {pages.projectDetails.readFullRepoLabel}
+                  <CodeRepoIcon />
                 </a>
               )}
               {caseStudy.links.liveDemo && (
@@ -186,36 +245,38 @@ export default function ProjectDetails() {
                   href={caseStudy.links.liveDemo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:text-accent-hover"
+                  className="btn secondary"
                 >
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  <span>Live Demo</span>
+                  {pages.projectDetails.openLiveLabel}
+                  <ExternalBoxIcon />
                 </a>
               )}
-              {caseStudy.links.documentation && (
-                <a
-                  href={caseStudy.links.documentation}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:text-accent-hover"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>Documentation</span>
-                </a>
-              )}
-              {caseStudy.links.relatedResearch && (
-                <Link
-                  to={caseStudy.links.relatedResearch}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:text-accent-hover"
-                >
-                  <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>Related Research</span>
-                </Link>
-              )}
+              <Link to="/projects" className="btn secondary">
+                {pages.projectDetails.backBottomLabel}
+                <ArrowLeftIcon />
+              </Link>
             </div>
-          </section>
+
+            {(prevProject || nextProject) && (
+              <nav aria-label="More projects" className="case-next">
+                {prevProject && (
+                  <Link to={`/projects/${prevProject.slug}`} className="case-neighbor">
+                    <span className="mono">{pages.projectDetails.prevProjectLabel}</span>
+                    <strong>{prevProject.title}</strong>
+                  </Link>
+                )}
+                {nextProject && (
+                  <Link to={`/projects/${nextProject.slug}`} className="case-neighbor">
+                    <span className="mono">{pages.projectDetails.nextProjectLabel}</span>
+                    <strong>{nextProject.title}</strong>
+                    <ArrowRightIcon />
+                  </Link>
+                )}
+              </nav>
+            )}
+          </div>
         </div>
-      </article>
+      </div>
     </PageTransition>
   );
 }

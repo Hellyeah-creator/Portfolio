@@ -23,7 +23,7 @@ export function useDocumentMeta({ title, description, path = '/' }: DocumentMeta
     const baseUrl = siteConfig.site.baseUrl.replace(/\/$/, '');
     const fullTitle = title.includes(profile.name)
       ? title
-      : `${title} — ${profile.name}`;
+      : `${title} | ${profile.name}`;
     const canonicalUrl = `${baseUrl}${path === '/' ? '/' : path}`;
 
     document.title = fullTitle;

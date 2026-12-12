@@ -2,7 +2,7 @@
 
 A personal academic and technical portfolio website for **Suyash Srivastava**, B.Tech Computer Science and Engineering undergraduate at **Vellore Institute of Technology (VIT), Chennai**.
 
-Built with an **Editorial Academic + Modern Engineer** aesthetic using React, Vite, TypeScript (strict mode), Tailwind CSS, React Router, Lucide Icons, and Framer Motion.
+Built with an **Ink & Paper Editorial** aesthetic using React, Vite, TypeScript (strict mode), React Router, Framer Motion, custom editorial CSS (`src/styles/editorial.css`), and a single-source-of-truth JSON content layer (`src/data/json/*.json`).
 
 ---
 
@@ -27,11 +27,11 @@ npm run build
 All portfolio content, visibility flags, navigation items, and page copy live in `src/data/json/*.json` and are loaded through typed modules in `src/data/*.ts`:
 
 - `src/data/json/siteConfig.json` — Tab visibility, homepage section toggles, feature flags, and `site.baseUrl`
-- `src/data/json/navigation.json` — Navbar and footer route links
+- `src/data/json/navigation.json` — Navbar route links
 - `src/data/json/profile.json` — Personal details, bio, contact links, skills, and currently exploring topics
 - `src/data/json/pages.json` — Page titles, section headings, descriptions, filter labels, and SEO metadata
 - `src/data/json/research.json` — Research interests, publications, research experiences, and future direction
-- `src/data/json/projects.json` — Projects and 10-section engineering case studies
+- `src/data/json/projects.json` — Projects and structured engineering case studies
 - `src/data/json/experience.json` — Internships, teaching assistantships, and leadership roles
 - `src/data/json/credentials.json` — Verified courses, certifications, workshops, and certificate modal metadata
 
@@ -43,14 +43,14 @@ You can control which tabs, routes, and homepage items are publicly visible with
 
 ### Layer 1: Central Visibility Config (`src/data/json/siteConfig.json`)
 - **`tabs`**: Set any tab (`research`, `projects`, `experience`, `credentials`, `about`, `contact`) to `false` to:
-  1. Remove it from the desktop Navbar, mobile navigation drawer, and Footer.
+  1. Remove it from the desktop Navbar and mobile navigation drawer.
   2. Hide any Homepage section or CTA that depends on it.
   3. Return the custom 404 page if someone visits that route directly.
 - **`homeSections`**: Toggle individual Homepage sections (`showIntroduction`, `showResearchInterests`, `showFeaturedProjects`, `showResearchSnapshot`, `showExperienceSnapshot`, `showCurrentlyExploring`, `showContactCta`).
 - **`features`**: Toggle `showProfilePhoto`, `showResumeButton`, and `showCgpa` (off by default).
 
-### Layer 2: Item-Level Flags (`src/data/*.ts`)
-Every item in `projects.ts`, `experience.ts`, `research.ts`, and `credentials.ts` supports:
+### Layer 2: Item-Level Flags (`src/data/json/*.json`)
+Every item in `projects.json`, `experience.json`, `research.json`, and `credentials.json` supports:
 - `visible: boolean` — Controls whether the item appears on its dedicated page.
 - `featuredOnHome: boolean` — Controls whether the item is promoted to the Homepage (`/`).
 - `homeOrder?: number` — Controls ascending display order on the Homepage.
@@ -59,23 +59,14 @@ Every item in `projects.ts`, `experience.ts`, `research.ts`, and `credentials.ts
 
 ## Placeholder & Verification Checklist
 
-Before publishing, review and update these placeholders as needed:
-
-1. **Domain Metadata** (`index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/hooks/useDocumentMeta.ts`):
+1. **Domain Metadata** (`index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/data/json/siteConfig.json`):
    - Currently set to `suyashsrivastava.com` as a placeholder. Update after purchasing your domain.
-2. **Profile Photo** (`public/profile/` & `src/data/profile.ts`):
-   - Place your portrait in `public/profile/` and set `photoUrl` in `src/data/profile.ts`.
-3. **Resume PDF** (`public/documents/resume.pdf` & `src/data/profile.ts`):
-   - Place your resume PDF at `public/documents/resume.pdf` and set `resumeAvailable: true`.
-4. **CGPA** (`src/data/siteConfig.ts`):
-   - `cgpa: '8.71'` is stored in `src/data/profile.ts` and hidden by default (`showCgpa: false`). Flip `showCgpa: true` to display it on `/about`.
-5. **Unconfirmed / Template Projects** (`src/data/projects.ts`):
-   - `Exam Vault` and `Smart Library Management System` are pre-scaffolded with `visible: false`. Complete their details and set `visible: true` when ready.
-   - Add individual contribution breakdowns to `Karuna`, `Hostel Solvathon 2026`, `Smart Necklace`, `ReadAble`, and `ConceptCraft` if desired.
-6. **Publications & Research Experience** (`src/data/research.ts`):
-   - The `Bug Assignment` manuscript template is set to `visible: false`. Only set `visible: true` after submission status is verified and supervisor approval is secured.
-7. **Credentials Archive** (`src/data/credentials.ts` & `public/certificates/`):
-   - All 7 template entries are set to `visible: false`. Add verified certificates to `public/certificates/`, update their metadata, and set `visible: true`.
+2. **CGPA** (`src/data/json/siteConfig.json`):
+   - `cgpa: "8.71"` is stored in `src/data/json/profile.json` and hidden by default (`showCgpa: false`). Flip `showCgpa: true` to display it on `/about`.
+3. **Unconfirmed / Template Projects** (`src/data/json/projects.json`):
+   - `Exam Vault` and `Smart Library Management System` are pre-scaffolded with `"visible": false`. Complete their details and set `"visible": true` when ready.
+4. **Publications & Research Experience** (`src/data/json/research.json`):
+   - The `Bug Assignment` manuscript template is set to `"visible": false`. Only set `"visible": true` after submission status is verified and supervisor approval is secured.
 
 ---
 

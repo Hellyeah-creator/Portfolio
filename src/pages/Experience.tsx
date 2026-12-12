@@ -14,8 +14,6 @@ export default function Experience() {
     path: '/experience',
   });
 
-  const types = pages.experience.types;
-
   const [selectedType, setSelectedType] = useState<'All' | ExperienceType>('All');
   const visibleExperiences = useMemo(() => getVisibleItems(experiences), []);
 
@@ -24,67 +22,58 @@ export default function Experience() {
     return visibleExperiences.filter((e) => e.type === selectedType);
   }, [selectedType, visibleExperiences]);
 
-  const getCount = (type: 'All' | ExperienceType) =>
-    type === 'All'
-      ? visibleExperiences.length
-      : visibleExperiences.filter((e) => e.type === type).length;
-
   return (
     <PageTransition>
-      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <header className="max-w-3xl border-b border-hairline pb-10">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            {pages.experience.header.eyebrow}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {pages.experience.header.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-secondary">
-            {pages.experience.header.description}
-          </p>
-        </header>
+      <div className="view" data-view="/experience">
+        <div className="editorial">
+          <div className="wrap">
+            <header className="page-title compact-title">
+              <div>
+                <p className="mono">{pages.experience.header.eyebrow}</p>
+                <h1 tabIndex={-1}>{pages.experience.header.title}</h1>
+              </div>
+            </header>
 
-        {/* Type Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Experience types"
-          className="mt-8 flex flex-wrap gap-2"
-        >
-          {types.map((type) => {
-            const count = getCount(type);
-            const active = selectedType === type;
-            return (
-              <button
-                key={type}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedType(type)}
-                className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
-                  active
-                    ? 'border-accent bg-accent-tint font-medium text-accent'
-                    : 'border-hairline bg-surface text-secondary hover:border-strong hover:text-ink'
-                }`}
-              >
-                {type} ({count})
-              </button>
-            );
-          })}
-        </div>
+            <section className="section">
+              <div className="section-head">
+                <div>
+                  <p className="mono">{pages.experience.sectionEyebrow}</p>
+                  <h2>{pages.experience.sectionTitle}</h2>
+                </div>
+              </div>
 
-        {/* Vertical Timeline */}
-        <div className="mt-10 max-w-3xl">
-          {filteredExperiences.length > 0 ? (
-            filteredExperiences.map((exp) => (
-              <ExperienceCard key={exp.id} experience={exp} />
-            ))
-          ) : (
-            <div className="border border-hairline bg-surface p-8 text-center">
-              <p className="text-sm text-secondary">
-                {pages.experience.emptyPrefix} {selectedType}.
-              </p>
-            </div>
-          )}
+              <div aria-label="Filter experience" className="filterbar" role="group">
+                {pages.experience.types.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    className="filter"
+                    aria-pressed={selectedType === type}
+                    onClick={() => setSelectedType(type)}
+                  >
+                    {type}
+                  </button>
+                ))}
+                <span aria-live="polite" className="count mono sr-only" role="status">
+                  {String(filteredExperiences.length).padStart(2, '0')}{' '}
+                  {filteredExperiences.length === 1 ? 'entry' : 'entries'}
+                </span>
+              </div>
+
+              {filteredExperiences.length > 0 ? (
+                filteredExperiences.map((exp) => (
+                  <ExperienceCard key={exp.id} experience={exp} />
+                ))
+              ) : (
+                <div className="empty">
+                  <div>
+                    <h3>{pages.experience.emptyTitle}</h3>
+                    <p>{pages.experience.emptyDescription}</p>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </div>
     </PageTransition>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown } from 'lucide-react';
-import { CertificateCard } from '../components/CertificateCard';
 import { CertificateModal } from '../components/CertificateModal';
+import { ArrowRightIcon } from '../components/Icons';
 import { PageTransition } from '../components/PageTransition';
 import { credentials } from '../data/credentials';
 import { pages } from '../data/pages';
@@ -16,142 +15,118 @@ export default function Credentials() {
     path: '/credentials',
   });
 
-  const categories = pages.credentials.categories;
-
   const [selectedCategory, setSelectedCategory] = useState<'All' | CredentialCategory>('All');
-  const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
-  const [previewTemplates, setPreviewTemplates] = useState(false);
   const [activeCredential, setActiveCredential] = useState<CredentialItem | null>(null);
 
-  const verifiedCredentials = useMemo(() => getVisibleItems(credentials), []);
-  const showingTemplates = verifiedCredentials.length === 0 && previewTemplates;
-  const activePool = showingTemplates ? credentials : verifiedCredentials;
+  const verifiedCredentials = useMemo(() => {
+    const items = getVisibleItems(credentials);
+    return [...items].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+  }, []);
 
-  const filteredAndSorted = useMemo(() => {
-    const filtered =
-      selectedCategory === 'All'
-        ? activePool
-        : activePool.filter((c) => c.category === selectedCategory);
-
-    return [...filtered].sort((a, b) =>
-      sortOrder === 'newest'
-        ? b.sortDate.localeCompare(a.sortDate)
-        : a.sortDate.localeCompare(b.sortDate)
-    );
-  }, [activePool, selectedCategory, sortOrder]);
-
-  const getCount = (cat: 'All' | CredentialCategory) =>
-    cat === 'All'
-      ? activePool.length
-      : activePool.filter((c) => c.category === cat).length;
+  const filtered = useMemo(() => {
+    if (selectedCategory === 'All') return verifiedCredentials;
+    return verifiedCredentials.filter((c) => c.category === selectedCategory);
+  }, [verifiedCredentials, selectedCategory]);
 
   return (
     <PageTransition>
-      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <header className="max-w-3xl border-b border-hairline pb-10">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            {pages.credentials.header.eyebrow}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {pages.credentials.header.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-secondary">
-            {pages.credentials.header.description}
-          </p>
-        </header>
-
-        {verifiedCredentials.length === 0 && (
-          <div className="mt-8 flex flex-col justify-between gap-4 border border-hairline bg-surface p-6 sm:flex-row sm:items-center">
-            <div className="max-w-xl">
-              <p className="text-sm leading-relaxed text-secondary">
-                {pages.credentials.emptyNote}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setPreviewTemplates((prev) => !prev)}
-              className="shrink-0 border border-hairline bg-subtle px-3.5 py-2 font-mono text-xs text-ink transition-colors hover:border-strong"
-            >
-              {previewTemplates
-                ? pages.credentials.previewHideLabel
-                : pages.credentials.previewShowLabel}
-            </button>
-          </div>
-        )}
-
-        {(verifiedCredentials.length > 0 || showingTemplates) && (
-          <>
-            {/* Controls: Category Filters + Sort */}
-            <div className="mt-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-              <div
-                role="tablist"
-                aria-label="Credential categories"
-                className="flex flex-wrap gap-2"
-              >
-                {categories.map((category) => {
-                  const count = getCount(category);
-                  const active = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
-                        active
-                          ? 'border-accent bg-accent-tint font-medium text-accent'
-                          : 'border-hairline bg-surface text-secondary hover:border-strong hover:text-ink'
-                      }`}
-                    >
-                      {category} ({count})
-                    </button>
-                  );
-                })}
+      <div className="view" data-view="/credentials">
+        <div className="editorial">
+          <div className="wrap">
+            <header className="page-title">
+              <div>
+                <p className="mono">{pages.credentials.header.eyebrow}</p>
+                <h1 tabIndex={-1}>{pages.credentials.header.title}</h1>
               </div>
+              <p>{pages.credentials.header.description}</p>
+            </header>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))
-                }
-                className="inline-flex shrink-0 items-center gap-1.5 self-start border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-secondary transition-colors hover:border-strong hover:text-ink"
+            <section className="section">
+              <div
+                aria-label="Credential categories"
+                className="filterbar credential-filter"
+                role="group"
               >
-                <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {sortOrder === 'newest'
-                    ? pages.credentials.sortNewestLabel
-                    : pages.credentials.sortOldestLabel}
-                </span>
-              </button>
-            </div>
-
-            {/* Grid */}
-            {filteredAndSorted.length > 0 ? (
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredAndSorted.map((cred) => (
-                  <CertificateCard
-                    key={cred.id}
-                    credential={cred}
-                    onSelect={setActiveCredential}
-                  />
+                {pages.credentials.categories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    className="filter"
+                    aria-pressed={selectedCategory === category}
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
-            ) : (
-              <div className="mt-8 border border-hairline bg-surface p-8 text-center">
-                <p className="text-sm text-secondary">
-                  {pages.credentials.emptyCategoryPrefix} {selectedCategory}.
-                </p>
-              </div>
-            )}
-          </>
-        )}
 
-        <CertificateModal
-          credential={activeCredential}
-          onClose={() => setActiveCredential(null)}
-        />
+              {filtered.length > 0 ? (
+                <div className="recognition-grid">
+                  {filtered.map((cred) => (
+                    <article key={cred.id} className="recognition">
+                      {cred.recognition ? (
+                        <>
+                          <div className="recognition-top">
+                            <span className="mono">
+                              {cred.issuer} · {cred.completionDate}
+                            </span>
+                            {cred.recognition.badge && (
+                              <span className="award-label">{cred.recognition.badge}</span>
+                            )}
+                          </div>
+
+                          {cred.recognition.score && (
+                            <div className="award-stat">
+                              <strong>{cred.recognition.score}</strong>
+                              <div>
+                                {cred.recognition.rank && <b>{cred.recognition.rank}</b>}
+                                {cred.recognition.cohortDetail && (
+                                  <small>{cred.recognition.cohortDetail}</small>
+                                )}
+                              </div>
+                            </div>
+                          )}
+
+                          <h3>{cred.title}</h3>
+                          <p className="award-detail">{cred.description}</p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="mono">
+                            {cred.issuer} · {cred.completionDate}
+                          </p>
+                          <h3>{cred.title}</h3>
+                          <p className="award-detail">{cred.description}</p>
+                        </>
+                      )}
+
+                      <button
+                        type="button"
+                        className="text-link cert-open"
+                        onClick={() => setActiveCredential(cred)}
+                      >
+                        {pages.credentials.viewCertificateLabel}
+                        <ArrowRightIcon />
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty">
+                  <div>
+                    <p>{pages.credentials.emptyNote}</p>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        </div>
       </div>
+
+      <CertificateModal
+        credential={activeCredential}
+        onClose={() => setActiveCredential(null)}
+      />
     </PageTransition>
   );
 }

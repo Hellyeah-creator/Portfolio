@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, ExternalLink, FileText } from 'lucide-react';
 import { profile } from '../data/profile';
 import type { Publication } from '../types';
+import { DocumentIcon, ExternalBoxIcon } from './Icons';
 
 interface PublicationCardProps {
   publication: Publication;
@@ -11,49 +11,36 @@ export function PublicationCard({ publication }: PublicationCardProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="border border-hairline bg-surface p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="border border-hairline bg-accent-tint px-2.5 py-0.5 font-mono text-xs text-accent">
-          {publication.status}
-        </span>
-        <span className="font-mono text-xs text-muted">{publication.year}</span>
+    <article className="publication-card">
+      <div className="publication-meta">
+        <span className="role-label">{publication.status}</span>
+        <span className="mono">{publication.year}</span>
       </div>
 
-      <h3 className="mt-3 font-serif text-xl font-semibold text-ink">
-        {publication.title}
-      </h3>
+      <h3>{publication.title}</h3>
 
-      <p className="mt-2 text-sm text-secondary">
+      <p className="publication-authors">
         {publication.authors.map((author, idx) => (
           <span key={author}>
             {idx > 0 && ', '}
-            {author === profile.name ? (
-              <strong className="font-semibold text-ink">{author}</strong>
-            ) : (
-              author
-            )}
+            {author === profile.name ? <strong>{author}</strong> : author}
           </span>
         ))}
       </p>
 
-      <p className="mt-1 font-mono text-xs text-muted">
+      <p className="mono publication-venue">
         {publication.venue}
         {publication.doi ? ` · DOI: ${publication.doi}` : ''}
       </p>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4">
+      <div className="publication-links">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-colors hover:text-accent-hover"
+          className="text-link"
         >
-          <span>{expanded ? 'Hide abstract' : 'Read abstract'}</span>
-          {expanded ? (
-            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
+          {expanded ? 'Hide abstract' : 'Read abstract'}
         </button>
 
         {publication.pdfUrl && (
@@ -61,9 +48,9 @@ export function PublicationCard({ publication }: PublicationCardProps) {
             href={publication.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-secondary transition-colors hover:text-ink"
+            className="text-link"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <DocumentIcon />
             <span>PDF</span>
           </a>
         )}
@@ -73,19 +60,15 @@ export function PublicationCard({ publication }: PublicationCardProps) {
             href={publication.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-secondary transition-colors hover:text-ink"
+            className="text-link"
           >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <ExternalBoxIcon />
             <span>Publisher</span>
           </a>
         )}
       </div>
 
-      {expanded && (
-        <p className="mt-4 border-t border-hairline pt-4 text-sm leading-relaxed text-secondary">
-          {publication.abstract}
-        </p>
-      )}
+      {expanded && <p className="publication-abstract">{publication.abstract}</p>}
     </article>
   );
 }

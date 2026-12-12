@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
-import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 
 export function MainLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+    <>
+      <a className="skip" href="#main" id="skip-content">
+        Skip to content
+      </a>
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
-    </div>
+    </>
   );
 }

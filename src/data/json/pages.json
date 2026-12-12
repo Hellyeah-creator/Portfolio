@@ -11,25 +11,32 @@
   },
   "home": {
     "meta": {
-      "title": "Suyash Srivastava — Computer Science Undergraduate & Engineer",
-      "description": "Computer Science undergraduate at VIT Chennai, interested in algorithms, theoretical computer science, computer systems, and building practical software solutions."
+      "title": "Research & Engineering",
+      "description": "Academic and technical portfolio of Suyash Srivastava, B.Tech Computer Science and Engineering undergraduate at VIT Chennai."
     },
+    "aboutEyebrow": "About me",
     "primaryCtaLabels": {
       "projects": "Explore My Work",
       "research": "Explore Research",
       "about": "About Me"
     },
+    "aboutCtas": {
+      "profileTitle": "Explore full profile",
+      "profileSubtitle": "Background, interests and skills",
+      "credentialsTitle": "View credentials",
+      "credentialsSubtitle": "Certificates and recognition"
+    },
     "researchInterests": {
       "eyebrow": "Research Focus",
       "title": "Research Interests",
       "description": "Foundational areas I am studying and exploring.",
-      "actionLabel": "View research page"
+      "actionLabel": "Explore research"
     },
     "featuredProjects": {
       "eyebrow": "Selected Work",
       "title": "Featured Projects",
       "description": "Software systems, web platforms, and embedded hardware.",
-      "actionLabel": "All projects"
+      "actionLabel": "Explore all projects"
     },
     "researchSnapshot": {
       "eyebrow": "Academic Inquiry",
@@ -39,9 +46,9 @@
       "actionLabel": "Explore Research"
     },
     "experienceSnapshot": {
-      "eyebrow": "Roles & Mentoring",
-      "title": "Experience",
-      "actionLabel": "Full timeline"
+      "eyebrow": "Experience",
+      "title": "Work & teaching.",
+      "actionLabel": "View full experience"
     },
     "currentlyExploring": {
       "eyebrow": "Ongoing Learning",
@@ -74,7 +81,8 @@
     "publicationsSection": {
       "eyebrow": "Scholarly Record",
       "title": "Publications & Manuscripts",
-      "emptyNote": "No publications or manuscripts are publicly listed at this time. Manuscripts are added here only after submission status is verified and supervisor approval is secured."
+      "emptyNote": "No publications or manuscripts are publicly listed at this time.",
+      "emptyLine2": "Manuscripts will be added after submission status is verified and supervisor approval is secured."
     },
     "experienceSection": {
       "eyebrow": "Investigations",
@@ -91,37 +99,53 @@
       "description": "Software systems, web platforms, embedded hardware, and academic engineering projects by Suyash Srivastava."
     },
     "header": {
-      "eyebrow": "Engineering & Systems",
+      "eyebrow": "Engineering & systems",
       "title": "Projects",
-      "description": "Verified software, web, and embedded systems projects from my public repositories, with structured engineering case studies."
+      "description": ""
     },
     "categories": [
       "All",
-      "Software Development",
       "Web Development",
       "Embedded Systems",
-      "Research",
+      "Software Development",
       "Academic Projects"
     ],
-    "emptyPrefix": "No projects are currently listed under"
+    "emptyPrefix": "No projects are currently listed under",
+    "emptyTitle": "No matching projects.",
+    "emptyHint": "Try a different project category.",
+    "resetFiltersLabel": "Reset filters",
+    "actionLabels": {
+      "readCaseStudy": "Read case study",
+      "repository": "Repository",
+      "liveSite": "Live site"
+    }
   },
   "projectDetails": {
-    "backLabel": "Back to projects",
+    "backLabel": "All projects",
+    "dateLabel": "Project date",
+    "viewRepoLabel": "View repository",
+    "visitLiveLabel": "Visit live site",
+    "indexSummaryLabel": "In this case study",
+    "readFullRepoLabel": "Read full project repository",
+    "openLiveLabel": "Open live site",
+    "backBottomLabel": "Back to projects",
+    "prevProjectLabel": "Previous project",
+    "nextProjectLabel": "Next project",
     "notFoundMeta": {
       "title": "Project Not Found",
       "description": "The requested project case study could not be found."
     },
     "sectionTitles": {
-      "overview": "1. Overview",
-      "problemStatement": "2. Problem Statement",
-      "motivation": "3. Motivation",
-      "solution": "4. Solution",
-      "architecture": "5. Architecture",
-      "technologyStack": "6. Technology Stack",
-      "individualContribution": "7. Individual Contribution",
-      "implementation": "8. Implementation",
-      "resultsAndLimitations": "9. Results and Limitations",
-      "links": "10. Links"
+      "overview": "Overview",
+      "problemStatement": "Problem statement",
+      "motivation": "Motivation",
+      "solution": "Solution",
+      "architecture": "Architecture",
+      "technologyStack": "Technology stack",
+      "individualContribution": "Individual contribution",
+      "implementation": "Implementation",
+      "resultsAndLimitations": "Results and limitations",
+      "links": "Links"
     }
   },
   "experience": {
@@ -132,37 +156,35 @@
     "header": {
       "eyebrow": "Roles & Teaching",
       "title": "Experience",
-      "description": "Industry internships, university teaching assistantships, and collaborative engineering roles."
+      "description": ""
     },
+    "sectionEyebrow": "Professional record",
+    "sectionTitle": "Work & teaching.",
     "types": [
       "All",
       "Internship",
-      "Teaching",
-      "Leadership",
-      "Other"
+      "Teaching"
     ],
-    "emptyPrefix": "No entries currently listed under"
+    "emptyPrefix": "No entries currently listed under",
+    "emptyTitle": "No entries currently listed.",
+    "emptyDescription": "Select another filter to explore the experience record."
   },
   "credentials": {
     "meta": {
       "title": "Credentials",
-      "description": "Archival learning directory of verified courses, certifications, workshops, and training programmes."
+      "description": "Selected courses, certifications, workshops, and training records."
     },
     "header": {
-      "eyebrow": "Learning Archive",
+      "eyebrow": "Learning archive",
       "title": "Credentials",
-      "description": "Courses, university programmes, workshops, and training records. Entries are published only after verification and certificate archival."
+      "description": "Selected courses, certifications and training records."
     },
     "categories": [
       "All",
-      "Programming",
-      "Computer Science",
-      "AI and Data Science",
-      "Embedded Systems",
-      "Research",
       "Entrepreneurship and Business",
-      "Workshops and Training",
-      "Other"
+      "Research",
+      "Programming",
+      "Workshops and Training"
     ],
     "emptyNote": "No verified credentials are publicly listed yet. Add verified entries in src/data/json/credentials.json with visible: true.",
     "previewShowLabel": "Preview archive layout",
@@ -170,7 +192,9 @@
     "sortNewestLabel": "Newest first",
     "sortOldestLabel": "Oldest first",
     "emptyCategoryPrefix": "No credentials found in",
-    "modalTemplateNotice": "Template Preview — Unverified. Replace with verified details and set visible: true in src/data/json/credentials.json."
+    "modalTemplateNotice": "Template Preview — Unverified. Replace with verified details and set visible: true in src/data/json/credentials.json.",
+    "viewCertificateLabel": "View certificate",
+    "archiveLinkLabel": "Credential archive"
   },
   "about": {
     "meta": {
@@ -186,18 +210,29 @@
       "eyebrow": "Education",
       "title": "Academic Background"
     },
+    "locationSection": {
+      "eyebrow": "Personal profile",
+      "title": "Location"
+    },
     "skillsSection": {
       "eyebrow": "Tools & Foundations",
       "title": "Technical Skills",
-      "description": "Languages, frameworks, and hardware platforms I work with."
+      "description": "Languages, frameworks, and hardware platforms I work with.",
+      "toolkitLabel": "Toolkit"
     },
     "beyondAcademicsSection": {
       "eyebrow": "Practice",
       "title": "Beyond Academics"
     },
-    "resumeSection": {
+    "achievementsSection": {
+      "eyebrow": "Academic distinction",
+      "title": "Selected achievements."
+    },
+    "resumeCallout": {
+      "kicker": "PROFESSIONAL PROFILE",
       "title": "Curriculum Vitae / Resume",
-      "description": "A concise summary of education, projects, and experience."
+      "description": "A concise summary of education, projects, and experience.",
+      "detail": "Education · Projects · Experience"
     }
   },
   "contact": {
@@ -207,28 +242,44 @@
     },
     "header": {
       "eyebrow": "Get in Touch",
-      "title": "Let's connect.",
+      "title": "Let's connect",
       "description": "Open to meaningful conversations around research, software engineering, technical projects, and collaboration."
+    },
+    "channelsSection": {
+      "eyebrow": "Direct channels",
+      "title": "Get in touch."
+    },
+    "affiliationSection": {
+      "eyebrow": "Affiliation"
     },
     "labels": {
       "email": "Email",
+      "emailHint": "Direct correspondence",
+      "phone": "Phone",
+      "phoneHint": "Call directly",
       "github": "GitHub",
+      "githubTitle": "GitHub profile",
       "linkedin": "LinkedIn",
+      "linkedinTitle": "LinkedIn profile",
+      "linkedinHint": "Professional profile on LinkedIn",
       "googleScholar": "Google Scholar",
       "orcid": "ORCID",
       "googleScholarText": "Google Scholar Profile",
-      "orcidText": "ORCID Record"
+      "orcidText": "ORCID Record",
+      "copyTitle": "Copy email address",
+      "copiedMessage": "Email address copied.",
+      "copyErrorMessage": "Copy unavailable. Select the email address manually."
     }
   },
   "notFound": {
     "meta": {
       "title": "Page Not Found",
-      "description": "The requested page could not be found."
+      "description": "The requested page is unavailable."
     },
-    "eyebrow": "404 · Not Found",
-    "title": "This page is not available.",
-    "description": "The route you requested does not exist or is currently hidden.",
-    "homeButtonLabel": "Return Home",
-    "projectsButtonLabel": "Browse Projects"
+    "eyebrow": "404",
+    "title": "Page not found",
+    "description": "The requested page is unavailable.",
+    "homeButtonLabel": "Return home",
+    "projectsButtonLabel": "Browse projects"
   }
 }

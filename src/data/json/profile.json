@@ -1,28 +1,49 @@
 {
   "name": "Suyash Srivastava",
+  "firstName": "Suyash",
+  "lastName": "Srivastava",
   "monogram": "SS",
   "introLabel": "Computer Science Undergraduate · VIT Chennai",
   "affiliation": "Vellore Institute of Technology, Chennai",
   "degree": "B.Tech in Computer Science and Engineering",
   "location": "Chennai, India",
+  "hometown": "Dehradun, Uttarakhand",
   "cgpa": "8.71",
   "tagline": "Exploring Computer Science through Research and Engineering.",
+  "heroDeck": {
+    "prefix": "Exploring computer science through",
+    "emphasis": "research and engineering."
+  },
   "supportingSentence": "Computer Science undergraduate at VIT Chennai, interested in algorithms, theoretical computer science, computer systems, and building practical software solutions.",
-  "heroDescription": "I am a Computer Science undergraduate at VIT Chennai interested in algorithms, theoretical computer science, computer systems, and software development. I enjoy exploring computational problems, learning how complex systems work, and building practical technical solutions.",
+  "heroDescription": "I study algorithms, theoretical computer science and computer systems, and build practical software solutions. I enjoy exploring computational problems and understanding how complex systems work.",
   "introductionTitle": "A little about my work",
   "introductionParagraphs": [
     "My work sits at the intersection of foundational computer science and practical systems engineering. On the theoretical side, I am drawn to how algorithms, data structures, and formal models explain efficiency and correctness.",
     "On the engineering side, I enjoy translating ideas into working software and embedded hardware—from full-stack web platforms and developer tools to microcontroller firmware—while mentoring peers along the way."
   ],
   "academicFocusSummary": "Focusing on core computer science foundations—data structures and algorithms, theoretical computer science, operating systems, databases, and embedded systems—alongside practical software engineering.",
+  "contactProfileSubtitle": "Computer Science undergraduate · VIT Chennai",
+  "homeFacts": [
+    {
+      "label": "Education",
+      "value": "B.Tech in Computer Science and Engineering",
+      "detail": "Vellore Institute of Technology, Chennai"
+    },
+    {
+      "label": "Currently",
+      "value": "Embedded Systems Intern",
+      "detail": "AgroStack Pvt Ltd · Chennai"
+    }
+  ],
   "email": "suyash1527@gmail.com",
+  "phone": "+91 73510 66433",
   "github": "https://github.com/SuyashSrivastava1",
   "linkedin": "https://www.linkedin.com/in/suyash-srivastava-00398b2b9",
   "googleScholar": null,
   "orcid": null,
   "resumePath": "/documents/resume.pdf",
   "resumeAvailable": true,
-  "photoUrl": null,
+  "photoUrl": "/profile/suyash.webp",
   "currentlyExploring": [
     {
       "topic": "Algorithms & Data Structures",
@@ -47,11 +68,11 @@
   ],
   "skillGroups": [
     {
-      "category": "Programming Languages",
+      "category": "Programming languages",
       "items": ["C", "C++", "Python", "Java"]
     },
     {
-      "category": "Web Development",
+      "category": "Web development",
       "items": ["React", "Tailwind CSS", "Node.js"]
     },
     {
@@ -59,11 +80,11 @@
       "items": ["PostgreSQL", "MongoDB"]
     },
     {
-      "category": "Data and Computing Libraries",
+      "category": "Data and computing libraries",
       "items": ["NumPy", "pandas", "PyTorch"]
     },
     {
-      "category": "Embedded Systems",
+      "category": "Embedded systems",
       "items": ["ESP32", "Sensors", "PCB design", "nRF24L01"]
     }
   ],

@@ -54,21 +54,37 @@ export interface BeyondAcademicItem {
   description: string;
 }
 
+export interface HomeFactItem {
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export interface ProfileData {
   name: string;
+  firstName: string;
+  lastName: string;
   monogram: string;
   introLabel: string;
   affiliation: string;
   degree: string;
   location: string;
+  hometown: string;
   cgpa: string;
   tagline: string;
+  heroDeck: {
+    prefix: string;
+    emphasis: string;
+  };
   supportingSentence: string;
   heroDescription: string;
   introductionTitle: string;
   introductionParagraphs: string[];
   academicFocusSummary: string;
+  contactProfileSubtitle: string;
+  homeFacts: HomeFactItem[];
   email: string;
+  phone?: string | null;
   github: string;
   linkedin: string;
   googleScholar?: string | null;
@@ -204,6 +220,14 @@ export type CredentialType =
   | 'Training Programme'
   | 'Participation Certificate';
 
+export interface CredentialRecognition {
+  badge?: string | null;
+  score?: string | null;
+  rank?: string | null;
+  cohortDetail?: string | null;
+  featuredAchievement?: boolean;
+}
+
 export interface CredentialItem extends VisibilityFlags {
   id: string;
   title: string;
@@ -211,13 +235,14 @@ export interface CredentialItem extends VisibilityFlags {
   category: CredentialCategory;
   type: CredentialType;
   completionDate: string;
-  sortDate: string; // ISO YYYY-MM
+  sortDate: string;
   credentialId?: string | null;
   verificationUrl?: string | null;
   imageUrl?: string | null;
   pdfUrl?: string | null;
   description: string;
   isTemplate?: boolean;
+  recognition?: CredentialRecognition | null;
 }
 
 export interface PageMeta {
@@ -244,10 +269,17 @@ export interface PagesContent {
   };
   home: {
     meta: PageMeta;
+    aboutEyebrow: string;
     primaryCtaLabels: {
       projects: string;
       research: string;
       about: string;
+    };
+    aboutCtas: {
+      profileTitle: string;
+      profileSubtitle: string;
+      credentialsTitle: string;
+      credentialsSubtitle: string;
     };
     researchInterests: {
       eyebrow: string;
@@ -298,6 +330,7 @@ export interface PagesContent {
       eyebrow: string;
       title: string;
       emptyNote: string;
+      emptyLine2: string;
     };
     experienceSection: {
       eyebrow: string;
@@ -313,9 +346,26 @@ export interface PagesContent {
     header: PageHeaderCopy;
     categories: Array<'All' | ProjectCategory>;
     emptyPrefix: string;
+    emptyTitle: string;
+    emptyHint: string;
+    resetFiltersLabel: string;
+    actionLabels: {
+      readCaseStudy: string;
+      repository: string;
+      liveSite: string;
+    };
   };
   projectDetails: {
     backLabel: string;
+    dateLabel: string;
+    viewRepoLabel: string;
+    visitLiveLabel: string;
+    indexSummaryLabel: string;
+    readFullRepoLabel: string;
+    openLiveLabel: string;
+    backBottomLabel: string;
+    prevProjectLabel: string;
+    nextProjectLabel: string;
     notFoundMeta: PageMeta;
     sectionTitles: {
       overview: string;
@@ -333,8 +383,12 @@ export interface PagesContent {
   experience: {
     meta: PageMeta;
     header: PageHeaderCopy;
+    sectionEyebrow: string;
+    sectionTitle: string;
     types: Array<'All' | ExperienceType>;
     emptyPrefix: string;
+    emptyTitle: string;
+    emptyDescription: string;
   };
   credentials: {
     meta: PageMeta;
@@ -347,6 +401,8 @@ export interface PagesContent {
     sortOldestLabel: string;
     emptyCategoryPrefix: string;
     modalTemplateNotice: string;
+    viewCertificateLabel: string;
+    archiveLinkLabel: string;
   };
   about: {
     meta: PageMeta;
@@ -355,31 +411,58 @@ export interface PagesContent {
       eyebrow: string;
       title: string;
     };
+    locationSection: {
+      eyebrow: string;
+      title: string;
+    };
     skillsSection: {
       eyebrow: string;
       title: string;
       description: string;
+      toolkitLabel: string;
     };
     beyondAcademicsSection: {
       eyebrow: string;
       title: string;
     };
-    resumeSection: {
+    achievementsSection: {
+      eyebrow: string;
+      title: string;
+    };
+    resumeCallout: {
+      kicker: string;
       title: string;
       description: string;
+      detail: string;
     };
   };
   contact: {
     meta: PageMeta;
     header: PageHeaderCopy;
+    channelsSection: {
+      eyebrow: string;
+      title: string;
+    };
+    affiliationSection: {
+      eyebrow: string;
+    };
     labels: {
       email: string;
+      emailHint: string;
+      phone: string;
+      phoneHint: string;
       github: string;
+      githubTitle: string;
       linkedin: string;
+      linkedinTitle: string;
+      linkedinHint: string;
       googleScholar: string;
       orcid: string;
       googleScholarText: string;
       orcidText: string;
+      copyTitle: string;
+      copiedMessage: string;
+      copyErrorMessage: string;
     };
   };
   notFound: {
