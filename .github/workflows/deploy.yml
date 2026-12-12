@@ -1,0 +1,28 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  trigger-cloudflare-build:
+    name: Trigger Cloudflare Workers Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Deploy Hook
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::error::CLOUDFLARE_DEPLOY_HOOK secret is not configured."
+            exit 1
+          fi
+          response=$(curl -fsS -X POST "$DEPLOY_HOOK_URL")
+          echo "$response" | jq .
+          echo "$response" | jq -e '.success == true' > /dev/null
