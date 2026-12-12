@@ -142,6 +142,15 @@ The site builds to a static bundle in `dist/` (`npm run build`) and is deployed 
 
 ---
 
+## Credits
+
+Special thanks to the following contributors for their help with the UI design and direction:
+
+- **Janvi Bhardwaj** — [@janvib198-cell](https://github.com/janvib198-cell)
+- **Rithik SV** — [@leinhabersv-bit](https://github.com/leinhabersv-bit)
+
+---
+
 ## Connect
 
 - **Portfolio:** [https://portfolio.suyash1527.workers.dev/](https://portfolio.suyash1527.workers.dev/)
