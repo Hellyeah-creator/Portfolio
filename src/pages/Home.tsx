@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { GeometricAccent } from '../components/GeometricAccent';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { credentials } from '../data/credentials';
@@ -33,7 +34,7 @@ export default function Home() {
       eyebrow: 'Background & Toolkit',
       title: 'About',
       description:
-        'Academic background at VIT Chennai, technical skills, current reading list, and teaching beyond coursework.',
+        'Academic background at VIT Chennai, technical skills, reading list, and teaching beyond coursework.',
       meta: `${profile.skillGroups.length} skill groups`,
       to: '/about',
     },
@@ -68,34 +69,38 @@ export default function Home() {
 
   return (
     <PageTransition>
-      <div className="bg-canvas text-ink">
+      <div className="text-ink">
         {/* HERO */}
-        <section className="border-b border-hairline bg-canvas py-16 md:py-24 lg:py-28">
-          <div className="framer-container">
+        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-16 md:py-24 lg:py-28">
+          <div className="hero-ambient" aria-hidden="true" />
+          <div className="framer-container relative z-10">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
                 <Reveal immediate delay={0}>
-                  <p className="framer-eyebrow">{profile.introLabel}</p>
+                  <div className="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 px-3 py-1">
+                    <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+                    <span className="framer-eyebrow">{profile.introLabel}</span>
+                  </div>
                 </Reveal>
 
                 <Reveal immediate delay={0.07}>
-                  <h1 className="mt-5 font-serif text-[40px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[46px] lg:text-[58px]">
+                  <h1 className="mt-6 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[58px]">
                     {profile.tagline}
                   </h1>
                 </Reveal>
 
                 <Reveal immediate delay={0.13}>
-                  <p className="mt-6 max-w-[58ch] font-sans text-[15px] leading-[1.7] text-muted md:text-[16px]">
+                  <p className="mt-6 max-w-[58ch] font-sans text-[15px] leading-[1.72] text-muted md:text-[16px]">
                     {profile.heroDescription}
                   </p>
                 </Reveal>
 
                 <Reveal immediate delay={0.19}>
-                  <div className="mt-7 border-l-2 border-accent pl-4">
-                    <p className="font-sans text-[13px] font-semibold text-ink">
+                  <div className="mt-8 border-l border-accent/70 pl-4">
+                    <p className="font-sans text-[13px] font-medium text-ink">
                       B.Tech Computer Science and Engineering
                     </p>
-                    <p className="mt-0.5 font-sans text-[12px] text-muted">
+                    <p className="mt-0.5 font-mono text-[11px] text-muted">
                       {profile.affiliation} · {profile.location}
                     </p>
                   </div>
@@ -103,10 +108,7 @@ export default function Home() {
 
                 <Reveal immediate delay={0.25}>
                   <div className="mt-9 flex flex-wrap items-center gap-4">
-                    <Link
-                      to="/projects"
-                      className="inline-flex items-center gap-2 bg-accent px-6 py-3 font-sans text-[13px] font-semibold text-white transition-all duration-200 hover:bg-accent-hover active:scale-[0.98]"
-                    >
+                    <Link to="/projects" className="titanium-btn-primary">
                       <span>Explore Projects</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -114,7 +116,7 @@ export default function Home() {
                       href={resolveAsset(profile.resumePath)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center border border-hairline bg-canvas px-6 py-3 font-sans text-[13px] font-semibold text-ink transition-all duration-200 hover:border-ink hover:bg-subtle active:scale-[0.98]"
+                      className="titanium-btn-secondary"
                     >
                       View Resume
                     </a>
@@ -124,27 +126,32 @@ export default function Home() {
 
               <div className="lg:col-span-5">
                 <Reveal immediate delay={0.16} y={24}>
-                  {profile.photoUrl ? (
-                    <div className="aspect-[4/5] overflow-hidden border border-hairline bg-subtle">
+                  <div className="tech-frame bg-weave-card relative aspect-[4/5] w-full overflow-hidden border border-strong p-8">
+                    <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />
+                    {profile.photoUrl ? (
                       <img
                         src={resolveAsset(profile.photoUrl)}
                         alt={`${profile.name} portrait`}
-                        className="h-full w-full object-cover"
+                        className="relative z-10 h-full w-full object-cover"
                       />
+                    ) : (
+                      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center text-center">
+                        <span className="font-serif text-[52px] font-medium leading-none tracking-[-0.03em] text-accent md:text-[60px]">
+                          S / S
+                        </span>
+                        <span className="mt-6 font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-secondary">
+                          Portrait Placeholder
+                        </span>
+                        <span className="mt-2 max-w-[24ch] font-sans text-[12px] leading-[1.6] text-muted">
+                          A space for the person behind the work.
+                        </span>
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute right-5 bottom-4 left-5 z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.06em] uppercase text-faint">
+                      <span>VIT · CHENNAI</span>
+                      <span>CGPA {profile.cgpa}</span>
                     </div>
-                  ) : (
-                    <div className="flex aspect-[4/5] w-full flex-col items-center justify-center border border-hairline bg-subtle px-8 py-12 text-center">
-                      <span className="font-serif text-[48px] leading-none tracking-[-0.02em] text-accent md:text-[56px]">
-                        S / S
-                      </span>
-                      <span className="mt-6 font-sans text-[10px] font-semibold tracking-[0.12em] uppercase text-muted">
-                        Portrait Placeholder
-                      </span>
-                      <span className="mt-2 max-w-[24ch] font-sans text-[12px] leading-[1.6] text-muted">
-                        A space for the person behind the work.
-                      </span>
-                    </div>
-                  )}
+                  </div>
                 </Reveal>
               </div>
             </div>
@@ -152,11 +159,11 @@ export default function Home() {
         </section>
 
         {/* 01 / EXPLORE PAGES */}
-        <section className="border-b border-hairline bg-subtle py-20 lg:py-24">
+        <section className="bg-weave-alt border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
               <p className="framer-eyebrow">01 / Overview</p>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px] lg:text-[42px]">
+              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[38px]">
                 Explore the Portfolio
               </h2>
             </Reveal>
@@ -166,7 +173,7 @@ export default function Home() {
                 <Reveal key={card.to} delay={idx * 0.06}>
                   <Link
                     to={card.to}
-                    className="group flex h-full flex-col justify-between border border-hairline bg-canvas p-8 transition-all duration-200 hover:border-accent/60"
+                    className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-8 transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4">
@@ -174,18 +181,18 @@ export default function Home() {
                           {card.index} / {card.eyebrow}
                         </span>
                         <ArrowUpRight
-                          className="h-4 w-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                          className="h-4 w-4 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                           aria-hidden="true"
                         />
                       </div>
-                      <h3 className="mt-4 font-serif text-[28px] leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                      <h3 className="mt-4 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
                         {card.title}
                       </h3>
                       <p className="mt-3 font-sans text-[14px] leading-[1.7] text-muted">
                         {card.description}
                       </p>
                     </div>
-                    <p className="mt-6 font-sans text-[12px] font-semibold text-accent">
+                    <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.04em] text-accent">
                       {card.meta} →
                     </p>
                   </Link>
@@ -196,22 +203,22 @@ export default function Home() {
         </section>
 
         {/* 02 / SELECTED WORK HIGHLIGHT */}
-        <section className="border-b border-hairline bg-canvas py-20 lg:py-24">
+        <section className="bg-weave-base border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
                   <p className="framer-eyebrow">02 / Selected Work</p>
-                  <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px] lg:text-[42px]">
+                  <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[38px]">
                     Featured Projects
                   </h2>
                 </div>
                 <Link
                   to="/projects"
-                  className="framer-link inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
+                  className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
                 >
                   <span>View All Projects</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>
@@ -221,30 +228,31 @@ export default function Home() {
                 <Reveal key={project.slug} delay={idx * 0.06}>
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="group flex h-full flex-col border border-hairline bg-canvas transition-colors duration-200 hover:border-accent/60"
+                    className="bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
                   >
-                    <div className="flex aspect-[16/10] w-full flex-col items-center justify-center border-b border-hairline bg-subtle px-4 text-center">
-                      <span className="font-serif text-[22px] leading-[1.2] tracking-[-0.02em] text-accent transition-transform duration-300 group-hover:scale-[1.03]">
+                    <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden border-b border-hairline bg-[#141921] px-4 text-center">
+                      <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-35 transition-opacity duration-300 group-hover:opacity-65" />
+                      <span className="relative z-10 font-serif text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
                         {project.title}
                       </span>
-                      <span className="mt-2 font-sans text-[10px] font-semibold tracking-[0.08em] uppercase text-muted">
+                      <span className="relative z-10 mt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-faint">
                         Project {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between p-6">
                       <div>
-                        <p className="framer-eyebrow">
+                        <p className="framer-eyebrow text-[10px]">
                           {project.category} · {project.timeframe}
                         </p>
-                        <h3 className="mt-2.5 font-serif text-[22px] leading-[1.25] text-ink transition-colors group-hover:text-accent">
+                        <h3 className="mt-2.5 font-serif text-[21px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-accent">
                           {project.title}
                         </h3>
                         <p className="mt-2 font-sans text-[13px] leading-[1.65] text-muted">
                           {project.summary}
                         </p>
                       </div>
-                      <p className="mt-5 inline-flex items-center gap-1 font-sans text-[12px] font-semibold text-accent">
+                      <p className="mt-5 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-accent">
                         <span>Read case study</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </p>
@@ -257,13 +265,13 @@ export default function Home() {
         </section>
 
         {/* 03 / CONVERSATION */}
-        <section className="bg-canvas py-20 lg:py-24">
+        <section className="bg-weave-alt py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
-              <div className="flex flex-col justify-between gap-8 border border-hairline bg-subtle p-8 md:flex-row md:items-center md:p-12">
-                <div className="max-w-[50ch]">
+              <div className="tech-frame bg-weave-card flex flex-col justify-between gap-8 border border-strong p-8 md:flex-row md:items-center md:p-12">
+                <div className="max-w-[52ch]">
                   <p className="framer-eyebrow">03 / Conversation</p>
-                  <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[40px]">
+                  <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[40px]">
                     Let’s Connect.
                   </h2>
                   <p className="mt-3 font-sans text-[15px] leading-[1.7] text-muted">
@@ -271,15 +279,10 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 bg-accent px-6 py-3 font-sans text-[13px] font-semibold text-white transition-all duration-200 hover:bg-accent-hover active:scale-[0.98]"
-                  >
-                    <span>Get in Touch</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
+                <Link to="/contact" className="titanium-btn-primary shrink-0">
+                  <span>Get in Touch</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </Reveal>
           </div>

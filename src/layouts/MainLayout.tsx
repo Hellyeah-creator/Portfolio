@@ -4,9 +4,9 @@ import { Navbar } from '../components/Navbar';
 
 export function MainLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+    <div className="flex min-h-screen flex-col text-ink">
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 overflow-x-clip">
         {children}
       </main>
       <Footer />

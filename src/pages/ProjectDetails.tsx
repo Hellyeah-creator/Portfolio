@@ -36,14 +36,15 @@ export default function ProjectDetails() {
 
   return (
     <PageTransition>
-      <article className="bg-canvas text-ink">
+      <article className="text-ink">
         {/* Header */}
-        <section className="border-b border-hairline bg-canvas py-14 md:py-20">
-          <div className="framer-container max-w-[920px]">
+        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-14 md:py-20">
+          <div className="hero-ambient" aria-hidden="true" />
+          <div className="framer-container relative z-10 max-w-[920px]">
             <Reveal immediate>
               <Link
                 to="/projects"
-                className="framer-link inline-flex items-center gap-1.5 font-sans text-[12px] font-semibold"
+                className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{pages.projectDetails.backLabel}</span>
@@ -53,11 +54,11 @@ export default function ProjectDetails() {
                 {project.category} · {project.timeframe}
               </p>
 
-              <h1 className="mt-3 font-serif text-[38px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[46px] lg:text-[54px]">
+              <h1 className="mt-3 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[46px] lg:text-[54px]">
                 {project.title}
               </h1>
 
-              <p className="mt-5 max-w-[64ch] font-sans text-[16px] leading-[1.7] text-muted">
+              <p className="mt-5 max-w-[64ch] font-sans text-[16px] leading-[1.72] text-muted">
                 {project.summary}
               </p>
 
@@ -67,7 +68,7 @@ export default function ProjectDetails() {
                     href={caseStudy.links.liveDemo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-accent px-6 py-3 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-accent-hover"
+                    className="titanium-btn-primary"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +79,7 @@ export default function ProjectDetails() {
                     href={caseStudy.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-hairline bg-canvas px-6 py-3 font-sans text-[13px] font-semibold text-ink transition-colors hover:border-ink hover:bg-subtle"
+                    className="titanium-btn-secondary"
                   >
                     <span>GitHub Repository</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -90,29 +91,29 @@ export default function ProjectDetails() {
         </section>
 
         {/* Body Sections */}
-        <section className="bg-subtle py-14 md:py-20">
+        <section className="bg-weave-alt py-14 md:py-20">
           <div className="framer-container max-w-[920px]">
-            <div className="divide-y divide-hairline border border-hairline bg-canvas px-7 md:px-12">
+            <div className="tech-frame bg-weave-card divide-y divide-hairline border border-strong px-7 md:px-12">
               {sections.map((sec) => (
                 <div key={sec.title} className="py-9">
-                  <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                  <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                     {sec.title}
                   </h2>
-                  <p className="mt-3 font-sans text-[15px] leading-[1.75] text-muted">
+                  <p className="mt-3 font-sans text-[15px] leading-[1.75] text-secondary">
                     {sec.content}
                   </p>
                 </div>
               ))}
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.architecture}
                 </h2>
-                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-muted">
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-secondary">
                   {caseStudy.architecture}
                 </p>
                 {caseStudy.architectureDiagram && (
-                  <div className="mt-6 border border-hairline bg-subtle p-4">
+                  <div className="mt-6 border border-hairline bg-[#141921] p-4">
                     <img
                       src={resolveAsset(caseStudy.architectureDiagram)}
                       alt={`${project.title} architecture diagram`}
@@ -124,14 +125,14 @@ export default function ProjectDetails() {
               </div>
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.technologyStack}
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {caseStudy.technologyStack.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-hairline bg-subtle px-3 py-1 font-sans text-[12px] font-medium text-ink"
+                      className="border border-strong bg-[#141921] px-3 py-1 font-mono text-[12px] text-secondary"
                     >
                       {tech}
                     </span>
@@ -140,34 +141,34 @@ export default function ProjectDetails() {
               </div>
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.individualContribution}
                 </h2>
-                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-muted">
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-secondary">
                   {caseStudy.individualContribution}
                 </p>
               </div>
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.implementation}
                 </h2>
-                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-muted">
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-secondary">
                   {caseStudy.implementation}
                 </p>
               </div>
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.resultsAndLimitations}
                 </h2>
-                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-muted">
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-secondary">
                   {caseStudy.resultsAndLimitations}
                 </p>
               </div>
 
               <div className="py-9">
-                <h2 className="font-serif text-[26px] leading-[1.2] text-ink">
+                <h2 className="font-serif text-[25px] font-medium leading-[1.2] text-ink">
                   {titles.links}
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-6">
@@ -176,7 +177,7 @@ export default function ProjectDetails() {
                       href={caseStudy.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="framer-link inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
+                      className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
                     >
                       <span>GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -187,7 +188,7 @@ export default function ProjectDetails() {
                       href={caseStudy.links.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="framer-link inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
+                      className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -198,7 +199,7 @@ export default function ProjectDetails() {
                       href={caseStudy.links.documentation}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="framer-link inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
+                      className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Documentation</span>
@@ -207,7 +208,7 @@ export default function ProjectDetails() {
                   {caseStudy.links.relatedResearch && (
                     <Link
                       to={caseStudy.links.relatedResearch}
-                      className="framer-link inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold"
+                      className="framer-link inline-flex items-center gap-1.5 font-mono text-[12px] font-medium"
                     >
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Related Research</span>

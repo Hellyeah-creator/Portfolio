@@ -24,13 +24,14 @@ export default function Research() {
 
   return (
     <PageTransition>
-      <div className="bg-canvas text-ink">
+      <div className="text-ink">
         {/* Page Header */}
-        <section className="border-b border-hairline bg-canvas py-16 md:py-20">
-          <div className="framer-container">
+        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-16 md:py-20">
+          <div className="hero-ambient" aria-hidden="true" />
+          <div className="framer-container relative z-10">
             <Reveal immediate>
               <p className="framer-eyebrow">{pages.research.header.eyebrow}</p>
-              <h1 className="mt-4 font-serif text-[40px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[48px] lg:text-[54px]">
+              <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
                 {pages.research.header.title}
               </h1>
               <p className="mt-5 max-w-[62ch] font-sans text-[15px] leading-[1.75] text-muted md:text-[16px]">
@@ -41,11 +42,11 @@ export default function Research() {
         </section>
 
         {/* Research Interests */}
-        <section className="border-b border-hairline bg-subtle py-16 md:py-20">
+        <section className="bg-weave-alt border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
               <p className="framer-eyebrow">01 / Areas of Inquiry</p>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px]">
+              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 {pages.research.interestsSection.title}
               </h2>
               <p className="mt-3 max-w-[60ch] font-sans text-[15px] text-muted">
@@ -56,19 +57,19 @@ export default function Research() {
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {visibleInterests.map((interest, idx) => (
                 <Reveal key={interest.id} delay={idx * 0.05}>
-                  <article className="flex h-full flex-col justify-between border border-hairline bg-canvas p-8 transition-colors hover:border-accent/50">
+                  <article className="bg-weave-card flex h-full flex-col justify-between border border-hairline p-8 transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55">
                     <div>
-                      <span className="font-sans text-[11px] font-semibold tracking-[0.06em] text-accent">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-accent">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="mt-3 font-serif text-[25px] leading-[1.2] tracking-[-0.02em] text-ink">
+                      <h3 className="mt-3 font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-ink">
                         {interest.title}
                       </h3>
                       <p className="mt-3 font-sans text-[14px] leading-[1.7] text-muted">
                         {interest.description}
                       </p>
                     </div>
-                    <p className="mt-6 font-sans text-[12px] text-muted">
+                    <p className="mt-6 font-mono text-[11px] text-faint">
                       {interest.tags.join(' · ')}
                     </p>
                   </article>
@@ -79,11 +80,11 @@ export default function Research() {
         </section>
 
         {/* Publications & Manuscripts */}
-        <section className="border-b border-hairline bg-canvas py-16 md:py-20">
+        <section className="bg-weave-base border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
               <p className="framer-eyebrow">02 / Manuscripts</p>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px]">
+              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 {pages.research.publicationsSection.title}
               </h2>
             </Reveal>
@@ -97,7 +98,7 @@ export default function Research() {
                     ))}
                   </div>
                 ) : (
-                  <div className="border border-hairline bg-subtle p-8">
+                  <div className="bg-weave-card border border-hairline p-8">
                     <p className="max-w-[65ch] font-sans text-[15px] leading-[1.7] text-muted">
                       {pages.research.publicationsSection.emptyNote}
                     </p>
@@ -108,13 +109,13 @@ export default function Research() {
           </div>
         </section>
 
-        {/* Research Experience (only if visible items exist) */}
+        {/* Research Experience */}
         {visibleExperiences.length > 0 && (
-          <section className="border-b border-hairline bg-subtle py-16 md:py-20">
+          <section className="bg-weave-alt border-b border-hairline py-16 md:py-20">
             <div className="framer-container">
               <Reveal>
                 <p className="framer-eyebrow">03 / Investigations</p>
-                <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px]">
+                <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                   {pages.research.experienceSection.title}
                 </h2>
               </Reveal>
@@ -122,13 +123,13 @@ export default function Research() {
                 {visibleExperiences.map((exp) => (
                   <article
                     key={exp.id}
-                    className="border border-hairline bg-canvas p-8"
+                    className="bg-weave-card border border-hairline p-8"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-serif text-[24px] text-ink">
+                      <h3 className="font-serif text-[24px] font-medium text-ink">
                         {exp.topic}
                       </h3>
-                      <span className="border border-hairline bg-subtle px-3 py-1 font-sans text-[12px] text-muted">
+                      <span className="border border-strong bg-[#141921] px-3 py-1 font-mono text-[11px] text-secondary">
                         {exp.currentStatus}
                       </span>
                     </div>
@@ -143,11 +144,11 @@ export default function Research() {
         )}
 
         {/* Future Research Direction */}
-        <section className="bg-canvas py-16 md:py-20">
+        <section className="bg-weave-alt py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
               <p className="framer-eyebrow">Looking Ahead</p>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-ink md:text-[36px]">
+              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 {pages.research.futureSection.title}
               </h2>
               <p className="mt-5 max-w-[66ch] font-sans text-[15px] leading-[1.75] text-muted md:text-[16px]">

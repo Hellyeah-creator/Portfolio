@@ -18,12 +18,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Escape closes mobile menu
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -39,7 +37,7 @@ export function Navbar() {
     path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-[#101318]/85 backdrop-blur-md">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -47,13 +45,21 @@ export function Navbar() {
       <div className="framer-container flex h-[76px] items-center justify-between gap-4">
         <Link
           to="/"
-          className="group flex flex-col leading-tight focus-visible:outline-accent"
+          className="group flex items-center gap-3 focus-visible:outline-accent"
         >
-          <span className="font-sans text-[13px] font-bold tracking-[0.06em] uppercase text-ink transition-colors group-hover:text-accent">
-            {profile.name}
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center border border-strong bg-surface font-mono text-[11px] font-medium tracking-[0.04em] text-accent transition-colors group-hover:border-accent"
+          >
+            SS
           </span>
-          <span className="mt-0.5 font-sans text-[11px] font-normal text-muted">
-            Computer Science Undergraduate
+          <span className="flex flex-col leading-tight">
+            <span className="font-sans text-[13px] font-semibold tracking-[0.05em] uppercase text-ink transition-colors group-hover:text-accent">
+              {profile.name}
+            </span>
+            <span className="mt-0.5 font-mono text-[10px] tracking-[0.06em] uppercase text-faint">
+              CS Undergraduate · VIT Chennai
+            </span>
           </span>
         </Link>
 
@@ -69,9 +75,9 @@ export function Navbar() {
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
-                className={`relative py-1 font-sans text-[12px] tracking-[0.01em] transition-colors ${
+                className={`relative py-1.5 font-sans text-[12px] tracking-[0.01em] transition-colors ${
                   active
-                    ? 'font-semibold text-ink'
+                    ? 'font-medium text-ink'
                     : 'font-normal text-muted hover:text-ink'
                 }`}
               >
@@ -79,7 +85,7 @@ export function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute right-0 -bottom-0.5 left-0 h-[1.5px] bg-accent"
+                    className="absolute right-0 -bottom-[1px] left-0 h-[1.5px] bg-accent"
                     transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -96,13 +102,13 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 items-center gap-1.5 border border-hairline bg-surface px-3 font-sans text-[12px] font-medium text-ink transition-colors hover:border-strong"
+            className="inline-flex h-9 items-center gap-1.5 border border-strong bg-surface px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
           >
             <span>Menu</span>
             {mobileOpen ? (
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <X className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             ) : (
-              <Menu className="h-3.5 w-3.5" aria-hidden="true" />
+              <Menu className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -118,7 +124,7 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-hairline bg-canvas md:hidden"
+            className="overflow-hidden border-t border-hairline bg-[#12161D]/95 backdrop-blur-md md:hidden"
           >
             <div className="framer-container py-4">
               <ul className="flex flex-col divide-y divide-hairline">
@@ -131,8 +137,8 @@ export function Navbar() {
                         end={item.path === '/'}
                         className={`flex w-full items-center justify-between py-3 font-sans text-[14px] transition-colors ${
                           active
-                            ? 'font-semibold text-accent'
-                            : 'font-normal text-ink hover:text-accent'
+                            ? 'font-medium text-accent'
+                            : 'font-normal text-secondary hover:text-ink'
                         }`}
                       >
                         <span>{item.label}</span>

@@ -49,13 +49,14 @@ export default function Credentials() {
 
   return (
     <PageTransition>
-      <div className="bg-canvas text-ink">
+      <div className="text-ink">
         {/* Page Header */}
-        <section className="border-b border-hairline bg-canvas py-16 md:py-20">
-          <div className="framer-container">
+        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-16 md:py-20">
+          <div className="hero-ambient" aria-hidden="true" />
+          <div className="framer-container relative z-10">
             <Reveal immediate>
               <p className="framer-eyebrow">{pages.credentials.header.eyebrow}</p>
-              <h1 className="mt-4 font-serif text-[40px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[48px] lg:text-[54px]">
+              <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
                 {pages.credentials.header.title}
               </h1>
               <p className="mt-5 max-w-[62ch] font-sans text-[15px] leading-[1.75] text-muted md:text-[16px]">
@@ -81,10 +82,10 @@ export default function Credentials() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setSelectedCategory(category)}
-                        className={`cursor-pointer border px-4 py-2 font-sans text-[12px] font-semibold transition-colors ${
+                        className={`cursor-pointer border px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] transition-colors ${
                           active
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-hairline bg-canvas text-muted hover:border-ink hover:text-ink'
+                            ? 'border-accent bg-accent text-[#0D1117]'
+                            : 'border-strong bg-surface/60 text-muted hover:border-accent/60 hover:text-ink'
                         }`}
                       >
                         {category} ({count})
@@ -98,7 +99,7 @@ export default function Credentials() {
                   onClick={() =>
                     setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))
                   }
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start border border-hairline bg-canvas px-4 py-2 font-sans text-[12px] font-semibold text-ink transition-colors hover:border-ink"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start border border-strong bg-surface/60 px-4 py-2 font-mono text-[11px] font-medium text-ink transition-colors hover:border-accent"
                 >
                   <ArrowUpDown className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>
@@ -113,7 +114,7 @@ export default function Credentials() {
         </section>
 
         {/* Grid */}
-        <section className="bg-subtle py-16 md:py-20">
+        <section className="bg-weave-alt py-16 md:py-20">
           <div className="framer-container">
             {filteredAndSorted.length > 0 ? (
               <div className="grid gap-8 md:grid-cols-2">
@@ -121,12 +122,12 @@ export default function Credentials() {
                   const badge = CREDENTIAL_BADGES[cert.id];
                   return (
                     <Reveal key={cert.id} delay={(idx % 2) * 0.06}>
-                      <article className="group flex h-full flex-col border border-hairline bg-canvas transition-colors duration-200 hover:border-strong">
+                      <article className="tech-frame bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55">
                         {cert.imageUrl && (
                           <button
                             type="button"
                             onClick={() => setActiveCredential(cert)}
-                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-subtle"
+                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-[#141921]"
                             aria-label={`Preview ${cert.title} certificate`}
                           >
                             <img
@@ -140,14 +141,14 @@ export default function Credentials() {
 
                         <div className="flex flex-1 flex-col justify-between p-7">
                           <div>
-                            <p className="framer-eyebrow">
+                            <p className="framer-eyebrow text-[10px]">
                               {cert.issuer} · {cert.completionDate}
                             </p>
-                            <h2 className="mt-3 font-serif text-[24px] leading-[1.22] tracking-[-0.02em] text-ink md:text-[26px]">
+                            <h2 className="mt-3 font-serif text-[23px] font-medium leading-[1.22] tracking-[-0.02em] text-ink md:text-[25px]">
                               {cert.title}
                             </h2>
                             {badge && (
-                              <p className="mt-2 font-sans text-[12px] font-semibold text-accent">
+                              <p className="mt-2 inline-block border border-accent/35 bg-accent-tint px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
                                 {badge}
                               </p>
                             )}
@@ -160,7 +161,7 @@ export default function Credentials() {
                             <button
                               type="button"
                               onClick={() => setActiveCredential(cert)}
-                              className="framer-link inline-flex cursor-pointer items-center gap-1 font-sans text-[13px] font-semibold"
+                              className="framer-link inline-flex cursor-pointer items-center gap-1 font-mono text-[12px] font-medium"
                             >
                               <span>View Certificate</span>
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -170,7 +171,7 @@ export default function Credentials() {
                                 href={resolveAsset(cert.pdfUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="framer-link inline-flex items-center gap-1 font-sans text-[12px] font-normal text-muted hover:text-ink"
+                                className="inline-flex items-center gap-1 font-mono text-[12px] text-muted transition-colors hover:text-ink"
                               >
                                 <span>Download PDF</span>
                                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -184,7 +185,7 @@ export default function Credentials() {
                 })}
               </div>
             ) : (
-              <div className="border border-hairline bg-canvas p-10 text-center">
+              <div className="bg-weave-card border border-hairline p-10 text-center">
                 <p className="font-sans text-[15px] text-muted">
                   {pages.credentials.emptyCategoryPrefix} {selectedCategory}.
                 </p>

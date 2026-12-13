@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ThemeProvider } from './context/ThemeContext';
 import { siteConfig } from './data/siteConfig';
@@ -18,9 +18,51 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageLoader() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-      <p className="font-mono text-xs text-muted">Loading...</p>
+    <div className="framer-container py-20">
+      <p className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+        Loading…
+      </p>
     </div>
+  );
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/research"
+          element={siteConfig.tabs.research ? <Research /> : <NotFound />}
+        />
+        <Route
+          path="/projects"
+          element={siteConfig.tabs.projects ? <Projects /> : <NotFound />}
+        />
+        <Route
+          path="/projects/:slug"
+          element={siteConfig.tabs.projects ? <ProjectDetails /> : <NotFound />}
+        />
+        <Route
+          path="/experience"
+          element={siteConfig.tabs.experience ? <Experience /> : <NotFound />}
+        />
+        <Route
+          path="/credentials"
+          element={siteConfig.tabs.credentials ? <Credentials /> : <NotFound />}
+        />
+        <Route
+          path="/about"
+          element={siteConfig.tabs.about ? <About /> : <NotFound />}
+        />
+        <Route
+          path="/contact"
+          element={siteConfig.tabs.contact ? <Contact /> : <NotFound />}
+        />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </AnimatePresence>
   );
 }
 
@@ -32,44 +74,7 @@ export default function App() {
           <ScrollToTop />
           <MainLayout>
             <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route
-                  path="/research"
-                  element={siteConfig.tabs.research ? <Research /> : <NotFound />}
-                />
-                <Route
-                  path="/projects"
-                  element={siteConfig.tabs.projects ? <Projects /> : <NotFound />}
-                />
-                <Route
-                  path="/projects/:slug"
-                  element={
-                    siteConfig.tabs.projects ? <ProjectDetails /> : <NotFound />
-                  }
-                />
-                <Route
-                  path="/experience"
-                  element={
-                    siteConfig.tabs.experience ? <Experience /> : <NotFound />
-                  }
-                />
-                <Route
-                  path="/credentials"
-                  element={
-                    siteConfig.tabs.credentials ? <Credentials /> : <NotFound />
-                  }
-                />
-                <Route
-                  path="/about"
-                  element={siteConfig.tabs.about ? <About /> : <NotFound />}
-                />
-                <Route
-                  path="/contact"
-                  element={siteConfig.tabs.contact ? <Contact /> : <NotFound />}
-                />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <AnimatedRoutes />
             </Suspense>
           </MainLayout>
         </BrowserRouter>
