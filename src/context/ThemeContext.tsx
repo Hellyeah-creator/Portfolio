@@ -18,9 +18,6 @@ function getInitialTheme(): Theme {
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
   } catch {
     // Ignore storage access errors
   }
