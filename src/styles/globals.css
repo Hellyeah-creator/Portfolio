@@ -271,19 +271,19 @@
   animation: curve-drift 26s ease-in-out infinite;
 }
 
-/* Subtle cursor-following blue-grey light for light theme */
+/* Subtle cursor-following light-blue glow (~0.5cm radius) */
 .cursor-spotlight-light {
   position: fixed;
   inset: 0;
   z-index: 15;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 380ms ease;
+  transition: opacity 220ms ease;
   background: radial-gradient(
-    260px circle at var(--mx, 50vw) var(--my, 35vh),
-    rgba(82, 120, 199, 0.085),
-    rgba(112, 121, 134, 0.03) 48%,
-    transparent 74%
+    20px circle at var(--mx, 50vw) var(--my, 35vh),
+    rgba(96, 152, 245, 0.28),
+    rgba(130, 178, 250, 0.12) 55%,
+    transparent 100%
   );
 }
 
