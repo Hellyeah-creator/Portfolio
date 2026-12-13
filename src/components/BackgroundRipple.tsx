@@ -8,11 +8,15 @@ interface RippleEvent {
 }
 
 const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, label, header, nav, [role="button"], [role="tab"], [role="dialog"], .tech-frame';
+  'a, button, input, textarea, select, label, header, nav, [role="button"], [role="tab"], [role="dialog"], .tech-frame, .orbital-node';
 
-const RING_DELAYS = [0, 0.14, 0.3];
-const RING_SIZES = [260, 340, 420];
-const RIPPLE_LIFETIME_MS = 1900;
+const RINGS = [
+  { size: 320, delay: 0, duration: 1.35, width: 1.8, color: 'rgba(72, 118, 206, 0.52)', initialOpacity: 0.9 },
+  { size: 420, delay: 0.14, duration: 1.55, width: 1.4, color: 'rgba(110, 146, 208, 0.42)', initialOpacity: 0.78 },
+  { size: 520, delay: 0.28, duration: 1.75, width: 1.1, color: 'rgba(140, 158, 184, 0.34)', initialOpacity: 0.65 },
+];
+
+const RIPPLE_LIFETIME_MS = 2200;
 
 export function BackgroundRipple() {
   const [ripples, setRipples] = useState<RippleEvent[]>([]);
@@ -49,48 +53,61 @@ export function BackgroundRipple() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[12] overflow-hidden"
     >
       <AnimatePresence>
         {ripples.map((ripple) => (
           <div
             key={ripple.id}
             style={{ left: ripple.x, top: ripple.y }}
-            className="absolute -translate-x-1/2 -translate-y-1/2"
+            className="absolute"
           >
-            {RING_DELAYS.map((delay, i) => {
-              const size = RING_SIZES[i];
-              return (
-                <motion.span
-                  key={i}
-                  initial={{ scale: 0.08, opacity: i === 0 ? 0.55 : 0.42 }}
-                  animate={{ scale: 1, opacity: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    duration: 1.45,
-                    delay,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  style={{
-                    width: size,
-                    height: size,
-                    marginLeft: -size / 2,
-                    marginTop: -size / 2,
-                    background:
-                      i === 0
-                        ? 'radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(148,178,224,0.12) 48%, rgba(82,120,199,0.08) 72%, transparent 78%)'
-                        : 'radial-gradient(circle, transparent 58%, rgba(148,163,184,0.08) 74%, transparent 82%)',
-                    border:
-                      i === 0
-                        ? '1px solid rgba(82, 120, 199, 0.3)'
-                        : i === 1
-                          ? '1px solid rgba(140, 160, 190, 0.24)'
-                          : '1px solid rgba(148, 163, 184, 0.16)',
-                  }}
-                  className="absolute top-0 left-0 rounded-full will-change-transform"
-                />
-              );
-            })}
+            {/* Brief soft central light pulse on click */}
+            <motion.span
+              initial={{ scale: 0.25, opacity: 0.72 }}
+              animate={{ scale: 1.5, opacity: 0 }}
+              transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                width: 64,
+                height: 64,
+                marginLeft: -32,
+                marginTop: -32,
+                background:
+                  'radial-gradient(circle, rgba(96, 148, 240, 0.38) 0%, rgba(160, 196, 250, 0.16) 50%, transparent 78%)',
+              }}
+              className="absolute top-0 left-0 rounded-full will-change-transform"
+            />
+
+            {/* Three clearly visible concentric expanding rings */}
+            {RINGS.map((ring, i) => (
+              <motion.span
+                key={i}
+                initial={{ scale: 0.06, opacity: ring.initialOpacity }}
+                animate={{ scale: 1, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  duration: ring.duration,
+                  delay: ring.delay,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{
+                  width: ring.size,
+                  height: ring.size,
+                  marginLeft: -ring.size / 2,
+                  marginTop: -ring.size / 2,
+                  border: `${ring.width}px solid ${ring.color}`,
+                  boxShadow:
+                    i === 0
+                      ? '0 0 14px rgba(82, 120, 199, 0.18), inset 0 0 18px rgba(130, 175, 245, 0.14)'
+                      : '0 0 10px rgba(110, 146, 208, 0.1)',
+                  background:
+                    i === 0
+                      ? 'radial-gradient(circle, transparent 62%, rgba(82, 120, 199, 0.07) 84%, transparent 100%)'
+                      : 'transparent',
+                }}
+                className="absolute top-0 left-0 rounded-full will-change-transform"
+              />
+            ))}
           </div>
         ))}
       </AnimatePresence>

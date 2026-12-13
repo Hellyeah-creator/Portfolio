@@ -51,6 +51,8 @@ export default function Home() {
   const experienceCount = getVisibleItems(experiences).length;
   const credentialsCount = getVisibleItems(credentials).length;
 
+  const projectsCount = getVisibleItems(projects).length;
+
   const overviewCards = [
     {
       index: '01',
@@ -72,6 +74,15 @@ export default function Home() {
     },
     {
       index: '03',
+      eyebrow: 'Engineering',
+      title: 'Projects',
+      description:
+        'Software platforms, embedded IoT hardware, and full-stack applications with detailed case studies.',
+      meta: `${projectsCount} projects`,
+      to: '/projects',
+    },
+    {
+      index: '04',
       eyebrow: 'Practice',
       title: 'Experience',
       description:
@@ -80,13 +91,22 @@ export default function Home() {
       to: '/experience',
     },
     {
-      index: '04',
+      index: '05',
       eyebrow: 'Continuous Learning',
       title: 'Credentials',
       description:
         'Verified courses, NPTEL honors (Top 1% Gold & Top 5% Silver), and hackathon certificates.',
       meta: `${credentialsCount} certificates`,
       to: '/credentials',
+    },
+    {
+      index: '06',
+      eyebrow: 'Conversation',
+      title: 'Contact',
+      description:
+        'Reach out via email, GitHub, or LinkedIn for research, engineering, and technical collaboration.',
+      meta: 'Get in touch',
+      to: '/contact',
     },
   ];
 
@@ -175,26 +195,26 @@ export default function Home() {
                     <div className="portrait-glow portrait-glow-a" aria-hidden="true" />
                     <div className="portrait-glow portrait-glow-b" aria-hidden="true" />
                     <div className="portrait-card-glow tech-frame relative z-10 aspect-[4/5] w-full overflow-hidden border border-strong bg-white p-8">
-                    {profile.photoUrl ? (
-                      <img
-                        src={resolveAsset(profile.photoUrl)}
-                        alt={`${profile.name} portrait`}
-                        className="relative z-10 h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center text-center">
-                        <span className="font-serif text-[52px] font-medium leading-none tracking-[-0.03em] text-accent md:text-[60px]">
-                          S / S
-                        </span>
-                        <span className="mt-6 font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-secondary">
-                          Portrait Placeholder
-                        </span>
-                        <span className="mt-2 max-w-[24ch] font-sans text-[12px] leading-[1.6] text-muted">
-                          A space for the person behind the work.
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                      {profile.photoUrl ? (
+                        <img
+                          src={resolveAsset(profile.photoUrl)}
+                          alt={`${profile.name} portrait`}
+                          className="relative z-10 h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center text-center">
+                          <span className="font-serif text-[52px] font-medium leading-none tracking-[-0.03em] text-accent md:text-[60px]">
+                            S / S
+                          </span>
+                          <span className="mt-6 font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-secondary">
+                            Portrait Placeholder
+                          </span>
+                          <span className="mt-2 max-w-[24ch] font-sans text-[12px] leading-[1.6] text-muted">
+                            A space for the person behind the work.
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </Reveal>
               </div>
