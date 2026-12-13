@@ -12,6 +12,9 @@ import { getVisibleItems } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import type { CredentialItem } from '../types';
 
+const resolveAsset = (path: string) =>
+  path.startsWith('/') ? `${import.meta.env.BASE_URL}${path.slice(1)}` : path;
+
 const CREDENTIAL_BADGES: Record<string, string> = {
   'nptel-understanding-incubation-entrepreneurship-2026': 'Elite + Gold · Top 1%',
   'nptel-research-methodology-2026': 'Elite + Silver · Top 5%',
@@ -97,7 +100,7 @@ export default function Home() {
                     Explore My Work
                   </button>
                   <a
-                    href={profile.resumePath}
+                    href={resolveAsset(profile.resumePath)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center border border-hairline bg-canvas px-6 py-3 font-sans text-[13px] font-semibold text-ink transition-all duration-200 hover:border-ink hover:bg-subtle active:scale-[0.98]"
@@ -487,7 +490,7 @@ export default function Home() {
                         aria-label={`Preview ${cert.title} certificate`}
                       >
                         <img
-                          src={cert.imageUrl}
+                          src={resolveAsset(cert.imageUrl)}
                           alt={`${cert.title} — ${cert.issuer}`}
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -521,7 +524,7 @@ export default function Home() {
                         </button>
                         {cert.pdfUrl && (
                           <a
-                            href={cert.pdfUrl}
+                            href={resolveAsset(cert.pdfUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="framer-link inline-flex items-center gap-1 font-sans text-[12px] font-normal text-muted hover:text-ink"
