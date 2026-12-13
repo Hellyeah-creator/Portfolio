@@ -174,7 +174,11 @@ export default function Home() {
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
                 />
                 <Reveal immediate delay={0.16} y={24}>
-                  <div className="tech-frame bg-weave-card relative aspect-[4/5] w-full overflow-hidden border border-strong p-8">
+                  <div className="relative">
+                    {/* Soft luminous live backlight behind portrait */}
+                    <div className="portrait-glow portrait-glow-a" aria-hidden="true" />
+                    <div className="portrait-glow portrait-glow-b" aria-hidden="true" />
+                    <div className="tech-frame bg-weave-card relative z-10 aspect-[4/5] w-full overflow-hidden border border-strong p-8">
                     <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />
                     {profile.photoUrl ? (
                       <img
@@ -199,6 +203,7 @@ export default function Home() {
                       <span>VIT · CHENNAI</span>
                       <span>CGPA {profile.cgpa}</span>
                     </div>
+                  </div>
                   </div>
                 </Reveal>
               </div>

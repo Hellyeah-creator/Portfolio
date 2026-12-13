@@ -199,9 +199,64 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-ambient,
   .ambient-wash,
-  .ambient-curves {
+  .ambient-curves,
+  .portrait-glow {
     animation: none;
   }
+}
+
+/* Soft luminous live backlight behind the homepage portrait card */
+@keyframes portrait-breathe {
+  0%, 100% {
+    transform: scale(0.97) translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.05) translate3d(4px, -6px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-shift {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06) translate3d(-6px, 6px, 0);
+    opacity: 0.9;
+  }
+}
+
+.portrait-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+}
+
+.portrait-glow-a {
+  inset: -10%;
+  background: radial-gradient(
+    circle at 55% 42%,
+    rgba(96, 152, 245, 0.26) 0%,
+    rgba(130, 178, 250, 0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  animation: portrait-breathe 7.5s ease-in-out infinite;
+}
+
+.portrait-glow-b {
+  inset: -6%;
+  background: radial-gradient(
+    circle at 38% 68%,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(82, 120, 199, 0.14) 44%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  animation: portrait-shift 9.5s ease-in-out infinite;
 }
 
 /* Continuous slow-moving ambient washes for light self-pattern backdrop */
