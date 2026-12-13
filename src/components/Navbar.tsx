@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { profile } from '../data/profile';
-import { ThemeToggle } from './ThemeToggle';
 
 const SECTION_LINKS = [
   { label: 'Home', id: 'home' },
@@ -146,14 +145,10 @@ export function Navbar() {
               </button>
             );
           })}
-          <div className="ml-1 border-l border-hairline pl-4">
-            <ThemeToggle />
-          </div>
         </nav>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
+        <div className="flex items-center md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

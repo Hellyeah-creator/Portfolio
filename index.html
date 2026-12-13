@@ -40,17 +40,12 @@
       rel="stylesheet"
     />
 
-    <!-- Zero-FOUC Theme Initialization (defaults to light to match Framer design) -->
+    <!-- Always enforce light mode -->
     <script>
       (function () {
         try {
-          var key = 'suyash-portfolio-theme';
-          var saved = localStorage.getItem(key);
-          if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('suyash-portfolio-theme', 'light');
         } catch (e) {
           // Ignore storage access errors
         }
