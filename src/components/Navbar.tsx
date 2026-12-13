@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { profile } from '../data/profile';
+import { resolveAsset } from '../utils/resolveAsset';
 
 const NAV_LINKS = [
   { label: 'Home', path: '/' },
@@ -63,46 +64,71 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex lg:gap-7"
-        >
-          {NAV_LINKS.map((item) => {
-            const active = isRouteActive(item.path);
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                className={`relative py-1.5 font-sans text-[12px] tracking-[0.01em] transition-colors ${
-                  active
-                    ? 'font-medium text-ink'
-                    : 'font-normal text-muted hover:text-ink'
-                }`}
-              >
-                {item.label}
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    className="absolute right-0 -bottom-[1px] left-0 h-[1.5px] bg-accent"
-                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                  />
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
+        {/* Desktop Navigation + VIT Chennai Logo */}
+        <div className="hidden items-center gap-6 md:flex lg:gap-7">
+          <nav
+            aria-label="Primary navigation"
+            className="flex items-center gap-5 lg:gap-6"
+          >
+            {NAV_LINKS.map((item) => {
+              const active = isRouteActive(item.path);
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={`relative py-1.5 font-sans text-[12px] tracking-[0.01em] transition-colors ${
+                    active
+                      ? 'font-medium text-ink'
+                      : 'font-normal text-muted hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      className="absolute right-0 -bottom-[1px] left-0 h-[1.5px] bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    />
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
 
-        {/* Mobile Controls */}
-        <div className="flex shrink-0 items-center md:hidden">
+          <Link
+            to="/"
+            aria-label="VIT Chennai — Go to homepage"
+            className="ml-2 flex shrink-0 items-center pl-4 opacity-90 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-accent lg:ml-3 lg:pl-5"
+          >
+            <img
+              src={resolveAsset('/vit-chennai-logo.jpg')}
+              alt="VIT Chennai"
+              className="h-auto w-[108px] object-contain mix-blend-multiply lg:w-[120px]"
+            />
+          </Link>
+        </div>
+
+        {/* Mobile Controls + VIT Chennai Logo */}
+        <div className="flex shrink-0 items-center gap-2.5 md:hidden">
+          <Link
+            to="/"
+            aria-label="VIT Chennai — Go to homepage"
+            className="flex shrink-0 items-center opacity-90 transition-opacity hover:opacity-100"
+          >
+            <img
+              src={resolveAsset('/vit-chennai-logo.jpg')}
+              alt="VIT Chennai"
+              className="h-auto w-[72px] object-contain mix-blend-multiply sm:w-[86px]"
+            />
+          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 items-center gap-1.5 border border-strong bg-surface px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
+            className="inline-flex h-9 items-center gap-1.5 border border-strong bg-surface px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
           >
             <span>Menu</span>
             {mobileOpen ? (
