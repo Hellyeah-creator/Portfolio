@@ -129,7 +129,7 @@ export default function Research() {
                       <h3 className="font-serif text-[24px] font-medium text-ink">
                         {exp.topic}
                       </h3>
-                      <span className="border border-strong bg-[#1D2430] px-3 py-1 font-mono text-[11px] text-secondary">
+                      <span className="border border-strong bg-[#F0F1EF] px-3 py-1 font-mono text-[11px] text-secondary">
                         {exp.currentStatus}
                       </span>
                     </div>

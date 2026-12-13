@@ -84,7 +84,7 @@ export default function Credentials() {
                         onClick={() => setSelectedCategory(category)}
                         className={`cursor-pointer border px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] transition-colors ${
                           active
-                            ? 'border-accent bg-accent text-[#0D1117]'
+                            ? 'border-accent bg-accent text-white'
                             : 'border-strong bg-surface/60 text-muted hover:border-accent/60 hover:text-ink'
                         }`}
                       >
@@ -127,7 +127,7 @@ export default function Credentials() {
                           <button
                             type="button"
                             onClick={() => setActiveCredential(cert)}
-                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-[#1D2430]"
+                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-[#F0F1EF]"
                             aria-label={`Preview ${cert.title} certificate`}
                           >
                             <img

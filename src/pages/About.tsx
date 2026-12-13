@@ -108,7 +108,7 @@ export default function About() {
                       {group.items.map((item) => (
                         <span
                           key={item}
-                          className="border border-strong bg-[#1D2430] px-3 py-1 font-mono text-[12px] text-secondary"
+                          className="border border-strong bg-[#F0F1EF] px-3 py-1 font-mono text-[12px] text-secondary"
                         >
                           {item}
                         </span>

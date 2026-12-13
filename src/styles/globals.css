@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
-/* Formal Slate-Titanium Design System */
+/* Premium Ivory & Titanium Design System (Light Editorial) */
 :root {
-  --bg-canvas: #1C222C;
-  --bg-surface: #262E3C;
-  --bg-subtle: #222936;
-  --bg-elevated: #2D3646;
-  --text-primary: #F1F4F8;
-  --text-secondary: #CBD3DF;
-  --text-muted: #A1AEBE;
-  --text-faint: #7E8B9E;
-  --accent: #7A9BFF;
-  --accent-hover: #94B0FF;
-  --accent-tint: rgba(122, 155, 255, 0.14);
-  --border-hairline: rgba(241, 244, 248, 0.1);
-  --border-strong: rgba(241, 244, 248, 0.18);
+  --bg-canvas: #FAFAF8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F1EF;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #202733;
+  --text-secondary: #4E5766;
+  --text-muted: #707986;
+  --text-faint: #8C94A0;
+  --accent: #5278C7;
+  --accent-hover: #3F63AF;
+  --accent-tint: rgba(82, 120, 199, 0.085);
+  --border-hairline: #E4E6E8;
+  --border-strong: #CFD3D9;
 }
 
 @theme inline {
@@ -45,7 +45,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -54,24 +54,24 @@
     line-height: 1.65;
     min-height: 100vh;
     margin: 0;
-    /* Subtle tone-on-tone formal-shirt twill weave + micro dot-matrix */
+    /* Delicate white formal-shirt self-pattern: fine twill weave + subtle embossed dot-matrix */
     background-image:
-      radial-gradient(circle at 1px 1px, rgba(232, 236, 242, 0.032) 1px, transparent 0),
+      radial-gradient(circle at 1px 1px, rgba(32, 39, 51, 0.032) 0.9px, transparent 0),
       repeating-linear-gradient(
         135deg,
-        rgba(232, 236, 242, 0.015) 0px,
-        rgba(232, 236, 242, 0.015) 1px,
+        rgba(32, 39, 51, 0.018) 0px,
+        rgba(32, 39, 51, 0.018) 1px,
         transparent 1px,
         transparent 11px
       ),
       repeating-linear-gradient(
         45deg,
-        rgba(108, 142, 255, 0.014) 0px,
-        rgba(108, 142, 255, 0.014) 1px,
+        rgba(82, 120, 199, 0.016) 0px,
+        rgba(82, 120, 199, 0.016) 1px,
         transparent 1px,
         transparent 11px
       );
-    background-size: 28px 28px, 16px 16px, 16px 16px;
+    background-size: 26px 26px, 16px 16px, 16px 16px;
   }
 
   h1,
@@ -90,7 +90,7 @@
   }
 
   ::selection {
-    background-color: rgba(108, 142, 255, 0.24);
+    background-color: rgba(82, 120, 199, 0.16);
     color: var(--text-primary);
   }
 }
@@ -119,23 +119,23 @@
   }
 }
 
-/* Self-Pattern Surface Variations */
+/* White Self-Pattern Surface Variations */
 .bg-weave-base {
   position: relative;
-  background-color: rgba(28, 34, 44, 0.9);
+  background-color: rgba(250, 250, 248, 0.92);
   background-image:
-    radial-gradient(ellipse 75% 55% at 85% 10%, rgba(122, 155, 255, 0.07), transparent 65%),
+    radial-gradient(ellipse 72% 52% at 88% 8%, rgba(82, 120, 199, 0.055), transparent 65%),
     repeating-linear-gradient(
       135deg,
-      rgba(241, 244, 248, 0.022) 0px,
-      rgba(241, 244, 248, 0.022) 1px,
+      rgba(32, 39, 51, 0.02) 0px,
+      rgba(32, 39, 51, 0.02) 1px,
       transparent 1px,
       transparent 10px
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(241, 244, 248, 0.014) 0px,
-      rgba(241, 244, 248, 0.014) 1px,
+      rgba(32, 39, 51, 0.012) 0px,
+      rgba(32, 39, 51, 0.012) 1px,
       transparent 1px,
       transparent 10px
     );
@@ -143,15 +143,15 @@
 
 .bg-weave-alt {
   position: relative;
-  background-color: #212835;
+  background-color: #F0F1EF;
   background-image:
-    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(122, 155, 255, 0.055), transparent 70%),
-    linear-gradient(to right, rgba(241, 244, 248, 0.026) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(241, 244, 248, 0.026) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 58% at 14% 50%, rgba(82, 120, 199, 0.045), transparent 72%),
+    linear-gradient(to right, rgba(32, 39, 51, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 39, 51, 0.028) 1px, transparent 1px),
     repeating-linear-gradient(
       135deg,
-      rgba(241, 244, 248, 0.014) 0px,
-      rgba(241, 244, 248, 0.014) 1px,
+      rgba(255, 255, 255, 0.35) 0px,
+      rgba(255, 255, 255, 0.35) 1px,
       transparent 1px,
       transparent 14px
     );
@@ -159,21 +159,22 @@
 }
 
 .bg-weave-card {
-  background-color: #262E3C;
+  background-color: #FFFFFF;
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(241, 244, 248, 0.03) 1px, transparent 0),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.028) 0%, transparent 55%);
+    radial-gradient(circle at 1px 1px, rgba(32, 39, 51, 0.024) 0.8px, transparent 0),
+    linear-gradient(165deg, rgba(250, 250, 248, 0.6) 0%, rgba(255, 255, 255, 0) 60%);
   background-size: 20px 20px, 100% 100%;
+  box-shadow: 0 1px 2px rgba(32, 39, 51, 0.03);
 }
 
-/* Subtle slow ambient light drift (respects reduced motion) */
-@keyframes titanium-drift {
+/* Subtle ambient architectural light drift (respects reduced motion) */
+@keyframes ivory-drift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   50% {
-    transform: translate3d(-18px, 12px, 0) scale(1.05);
+    transform: translate3d(-16px, 10px, 0) scale(1.04);
     opacity: 1;
   }
 }
@@ -181,18 +182,18 @@
 .hero-ambient {
   position: absolute;
   pointer-events: none;
-  inset: -20% -10% auto auto;
-  width: min(680px, 85vw);
-  height: min(680px, 85vw);
+  inset: -18% -8% auto auto;
+  width: min(640px, 80vw);
+  height: min(640px, 80vw);
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(108, 142, 255, 0.095) 0%,
-    rgba(108, 142, 255, 0.025) 42%,
+    rgba(82, 120, 199, 0.085) 0%,
+    rgba(82, 120, 199, 0.025) 42%,
     transparent 70%
   );
   filter: blur(42px);
-  animation: titanium-drift 18s ease-in-out infinite;
+  animation: ivory-drift 18s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,66 +202,7 @@
   }
 }
 
-/* Interactive cursor spotlight: tight ~0.5cm white core + subtle Midnight Titanium halo */
-.cursor-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 250ms ease;
-  background:
-    radial-gradient(
-      22px circle at var(--mx, 50vw) var(--my, 35vh),
-      rgba(255, 255, 255, 0.22),
-      rgba(255, 255, 255, 0.06) 50%,
-      transparent 100%
-    ),
-    radial-gradient(
-      48px circle at var(--mx, 50vw) var(--my, 35vh),
-      rgba(108, 142, 255, 0.18),
-      transparent 100%
-    );
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .cursor-spotlight {
-    display: none;
-  }
-}
-
-/* Subtle theme-matched background illumination when hovering sections */
-main section {
-  position: relative;
-}
-
-main section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 520ms ease;
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 0%,
-      rgba(108, 142, 255, 0.085),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 45% at 50% 100%,
-      rgba(255, 255, 255, 0.025),
-      transparent 75%
-    );
-}
-
-@media (hover: hover) and (pointer: fine) {
-  main section:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Technical corner tick marks */
+/* Subtle technical corner tick marks */
 .tech-frame {
   position: relative;
 }
@@ -272,7 +214,7 @@ main section::before {
   width: 10px;
   height: 10px;
   pointer-events: none;
-  border-color: rgba(108, 142, 255, 0.45);
+  border-color: rgba(82, 120, 199, 0.42);
 }
 
 .tech-frame::before {
@@ -318,19 +260,20 @@ main section::before {
   justify-content: center;
   gap: 0.5rem;
   background-color: var(--accent);
-  color: #0D1117;
+  color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   padding: 0.75rem 1.5rem;
   border: 1px solid var(--accent);
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .titanium-btn-primary:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(82, 120, 199, 0.18);
 }
 
 .titanium-btn-primary:active {
@@ -342,7 +285,7 @@ main section::before {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: rgba(28, 34, 43, 0.7);
+  background-color: #FFFFFF;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -353,8 +296,8 @@ main section::before {
 }
 
 .titanium-btn-secondary:hover {
-  background-color: var(--bg-elevated);
-  border-color: rgba(232, 236, 242, 0.32);
+  background-color: #F6F7F6;
+  border-color: var(--text-primary);
   transform: translateY(-1px);
 }
 

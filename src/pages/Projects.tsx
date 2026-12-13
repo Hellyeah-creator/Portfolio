@@ -67,7 +67,7 @@ export default function Projects() {
                       onClick={() => setSelectedCategory(category)}
                       className={`cursor-pointer border px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] transition-colors ${
                         active
-                          ? 'border-accent bg-accent text-[#0D1117]'
+                          ? 'border-accent bg-accent text-white'
                           : 'border-strong bg-surface/60 text-muted hover:border-accent/60 hover:text-ink'
                       }`}
                     >
@@ -91,7 +91,7 @@ export default function Projects() {
                       {project.thumbnailUrl && (
                         <Link
                           to={`/projects/${project.slug}`}
-                          className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-[#1D2430]"
+                          className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-[#F0F1EF]"
                         >
                           <img
                             src={resolveAsset(project.thumbnailUrl)}
@@ -127,7 +127,7 @@ export default function Projects() {
                             {project.techTags.slice(0, 6).map((tag) => (
                               <span
                                 key={tag}
-                                className="border border-strong bg-[#1D2430] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                                className="border border-strong bg-[#F0F1EF] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
                               >
                                 {tag}
                               </span>

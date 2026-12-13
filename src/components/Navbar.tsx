@@ -37,7 +37,7 @@ export function Navbar() {
     path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-[#1C222C]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-[#FAFAF8]/92 backdrop-blur-md">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -124,7 +124,7 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-hairline bg-[#202733]/95 backdrop-blur-md md:hidden"
+            className="overflow-hidden border-t border-hairline bg-[#FFFFFF]/96 backdrop-blur-md md:hidden"
           >
             <div className="framer-container py-4">
               <ul className="flex flex-col divide-y divide-hairline">

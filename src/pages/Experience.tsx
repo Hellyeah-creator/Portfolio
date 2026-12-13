@@ -64,7 +64,7 @@ export default function Experience() {
                       onClick={() => setSelectedType(type)}
                       className={`cursor-pointer border px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] transition-colors ${
                         active
-                          ? 'border-accent bg-accent text-[#0D1117]'
+                          ? 'border-accent bg-accent text-white'
                           : 'border-strong bg-surface/60 text-muted hover:border-accent/60 hover:text-ink'
                       }`}
                     >
@@ -134,7 +134,7 @@ export default function Experience() {
                             {exp.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="border border-strong bg-[#1D2430] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                                className="border border-strong bg-[#F0F1EF] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
                               >
                                 {tech}
                               </span>
