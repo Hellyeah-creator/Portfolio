@@ -89,13 +89,13 @@ export default function Home() {
     <PageTransition>
       <div className="text-ink">
         {/* HERO */}
-        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-16 md:py-24 lg:py-28">
+        <section className="bg-weave-base relative overflow-hidden border-b border-hairline py-12 sm:py-16 md:py-24 lg:py-28">
           <div className="hero-ambient" aria-hidden="true" />
           <div className="framer-container relative z-10">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
                 <Reveal immediate delay={0}>
-                  <div className="inline-flex h-7 items-center gap-2.5 overflow-hidden border border-hairline bg-surface/80 px-3 backdrop-blur-xs">
+                  <div className="inline-flex min-h-[28px] max-w-full items-center gap-2 border border-hairline bg-surface/80 px-3 py-1 backdrop-blur-xs">
                     <motion.span
                       className="h-1.5 w-1.5 shrink-0 bg-accent"
                       aria-hidden="true"
@@ -109,7 +109,7 @@ export default function Home() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="framer-eyebrow whitespace-nowrap"
+                        className="framer-eyebrow text-[10px] leading-[1.35] tracking-[0.06em] sm:text-[11px] sm:tracking-[0.1em]"
                       >
                         {ROLE_LABELS[roleIndex]}
                       </motion.span>
@@ -118,7 +118,7 @@ export default function Home() {
                 </Reveal>
 
                 <Reveal immediate delay={0.07}>
-                  <h1 className="mt-6 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[58px]">
+                  <h1 className="mt-5 font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-[42px] md:text-[48px] lg:text-[58px]">
                     {profile.tagline}
                   </h1>
                 </Reveal>
@@ -158,7 +158,7 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              <div className="relative lg:col-span-5">
+              <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:col-span-5 lg:max-w-none">
                 <Reveal immediate delay={0.16} y={24}>
                   <div className="relative">
                     {/* Live luminous outer glow extending around the portrait frame */}

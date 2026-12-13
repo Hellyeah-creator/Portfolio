@@ -53,7 +53,7 @@ export default function Contact() {
                 >
                   <div>
                     <p className="framer-eyebrow text-[10px]">{pages.contact.labels.email}</p>
-                    <p className="mt-1.5 font-serif text-[23px] font-medium leading-[1.2] text-ink transition-colors group-hover:text-accent">
+                    <p className="mt-1.5 break-all font-serif text-[20px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-accent sm:break-words sm:text-[23px]">
                       {profile.email}
                     </p>
                   </div>
@@ -71,7 +71,7 @@ export default function Contact() {
                 >
                   <div>
                     <p className="framer-eyebrow text-[10px]">{pages.contact.labels.github}</p>
-                    <p className="mt-1.5 font-serif text-[23px] font-medium leading-[1.2] text-ink transition-colors group-hover:text-accent">
+                    <p className="mt-1.5 break-all font-serif text-[19px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-accent sm:break-words sm:text-[23px]">
                       {formatHandle(profile.github)}
                     </p>
                   </div>
@@ -89,7 +89,7 @@ export default function Contact() {
                 >
                   <div>
                     <p className="framer-eyebrow text-[10px]">{pages.contact.labels.linkedin}</p>
-                    <p className="mt-1.5 font-serif text-[23px] font-medium leading-[1.2] text-ink transition-colors group-hover:text-accent">
+                    <p className="mt-1.5 break-all font-serif text-[19px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-accent sm:break-words sm:text-[23px]">
                       {formatHandle(profile.linkedin)}
                     </p>
                   </div>

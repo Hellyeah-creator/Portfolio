@@ -45,19 +45,19 @@ export function Navbar() {
       <div className="framer-container flex h-[76px] items-center justify-between gap-4">
         <Link
           to="/"
-          className="group flex items-center gap-3 focus-visible:outline-accent"
+          className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-accent sm:gap-3"
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center border border-strong bg-surface font-mono text-[11px] font-medium tracking-[0.04em] text-accent transition-colors group-hover:border-accent"
+            className="flex h-8 w-8 shrink-0 items-center justify-center border border-strong bg-surface font-mono text-[11px] font-medium tracking-[0.04em] text-accent transition-colors group-hover:border-accent"
           >
             SS
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-sans text-[13px] font-semibold tracking-[0.05em] uppercase text-ink transition-colors group-hover:text-accent">
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-sans text-[12px] font-semibold tracking-[0.05em] uppercase text-ink transition-colors group-hover:text-accent sm:text-[13px]">
               {profile.name}
             </span>
-            <span className="mt-0.5 font-mono text-[10px] tracking-[0.06em] uppercase text-faint">
+            <span className="mt-0.5 truncate font-mono text-[9.5px] tracking-[0.05em] uppercase text-faint sm:text-[10px]">
               CS Undergraduate · VIT Chennai
             </span>
           </span>
@@ -95,7 +95,7 @@ export function Navbar() {
         </nav>
 
         {/* Mobile Controls */}
-        <div className="flex items-center md:hidden">
+        <div className="flex shrink-0 items-center md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
