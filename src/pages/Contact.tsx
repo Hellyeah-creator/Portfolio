@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, ExternalLink, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
@@ -203,6 +204,82 @@ export default function Contact() {
                   </a>
                 </div>
               </Reveal>
+            </div>
+
+            {/* Affiliation Section */}
+            <Reveal delay={0.12}>
+              <div className="mt-16 grid gap-6 border-t border-hairline pt-12 md:grid-cols-12 md:items-start md:gap-12">
+                <div className="md:col-span-4">
+                  <p className="framer-eyebrow text-[10px] text-muted">Affiliation</p>
+                  <p className="mt-1.5 font-serif text-[26px] font-normal leading-[1.15] text-ink sm:text-[30px]">
+                    {profile.location}
+                  </p>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="font-serif text-[26px] font-normal leading-[1.15] text-ink sm:text-[30px]">
+                    {profile.affiliation}
+                  </p>
+                  <p className="mt-2 font-sans text-[14px] text-muted">
+                    {profile.degree}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Quick Navigation Bar (Contact page only) */}
+            <div className="mt-14 border-t border-hairline pt-10">
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <div>
+                  <Link to="/" className="inline-block">
+                    <h3 className="font-serif text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-ink transition-colors hover:text-accent">
+                      {profile.name}
+                    </h3>
+                  </Link>
+                  <p className="mt-1.5 font-sans text-[13px] text-muted">
+                    {profile.introLabel}
+                  </p>
+                </div>
+
+                <nav
+                  aria-label="Contact page navigation"
+                  className="flex flex-wrap items-center gap-x-6 gap-y-3"
+                >
+                  {[
+                    { label: 'Home', path: '/' },
+                    { label: 'About', path: '/about' },
+                    { label: 'Research', path: '/research' },
+                    { label: 'Projects', path: '/projects' },
+                    { label: 'Experience', path: '/experience' },
+                    { label: 'Credentials', path: '/credentials' },
+                    { label: 'Contact', path: '/contact' },
+                  ].map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className="font-sans text-[12px] font-normal text-muted transition-colors hover:text-accent"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <span className="hidden h-3 w-px bg-hairline sm:inline-block" aria-hidden="true" />
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-sans text-[12px] font-medium text-accent transition-colors hover:text-ink"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-sans text-[12px] font-medium text-accent transition-colors hover:text-ink"
+                  >
+                    LinkedIn
+                  </a>
+                </nav>
+              </div>
             </div>
           </div>
         </section>
