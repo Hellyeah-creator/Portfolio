@@ -113,7 +113,7 @@ export default function ProjectDetails() {
                   {caseStudy.architecture}
                 </p>
                 {caseStudy.architectureDiagram && (
-                  <div className="mt-6 border border-hairline bg-[#141921] p-4">
+                  <div className="mt-6 border border-hairline bg-[#1D2430] p-4">
                     <img
                       src={resolveAsset(caseStudy.architectureDiagram)}
                       alt={`${project.title} architecture diagram`}
@@ -132,7 +132,7 @@ export default function ProjectDetails() {
                   {caseStudy.technologyStack.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-strong bg-[#141921] px-3 py-1 font-mono text-[12px] text-secondary"
+                      className="border border-strong bg-[#1D2430] px-3 py-1 font-mono text-[12px] text-secondary"
                     >
                       {tech}
                     </span>

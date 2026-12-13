@@ -127,7 +127,7 @@ export default function Credentials() {
                           <button
                             type="button"
                             onClick={() => setActiveCredential(cert)}
-                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-[#141921]"
+                            className="aspect-[16/11] w-full cursor-pointer overflow-hidden border-b border-hairline bg-[#1D2430]"
                             aria-label={`Preview ${cert.title} certificate`}
                           >
                             <img

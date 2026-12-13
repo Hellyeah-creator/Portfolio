@@ -134,7 +134,7 @@ export default function Experience() {
                             {exp.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="border border-strong bg-[#141921] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                                className="border border-strong bg-[#1D2430] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
                               >
                                 {tech}
                               </span>

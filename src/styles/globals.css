@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
-/* Midnight Titanium Design System */
+/* Formal Slate-Titanium Design System */
 :root {
-  --bg-canvas: #101318;
-  --bg-surface: #1C222B;
-  --bg-subtle: #151A22;
-  --bg-elevated: #212834;
-  --text-primary: #E8ECF2;
-  --text-secondary: #B4BECE;
-  --text-muted: #8B96A8;
-  --text-faint: #677285;
-  --accent: #6C8EFF;
-  --accent-hover: #88A4FF;
-  --accent-tint: rgba(108, 142, 255, 0.12);
-  --border-hairline: rgba(232, 236, 242, 0.08);
-  --border-strong: rgba(232, 236, 242, 0.16);
+  --bg-canvas: #1C222C;
+  --bg-surface: #262E3C;
+  --bg-subtle: #222936;
+  --bg-elevated: #2D3646;
+  --text-primary: #F1F4F8;
+  --text-secondary: #CBD3DF;
+  --text-muted: #A1AEBE;
+  --text-faint: #7E8B9E;
+  --accent: #7A9BFF;
+  --accent-hover: #94B0FF;
+  --accent-tint: rgba(122, 155, 255, 0.14);
+  --border-hairline: rgba(241, 244, 248, 0.1);
+  --border-strong: rgba(241, 244, 248, 0.18);
 }
 
 @theme inline {
@@ -122,20 +122,20 @@
 /* Self-Pattern Surface Variations */
 .bg-weave-base {
   position: relative;
-  background-color: rgba(16, 19, 24, 0.88);
+  background-color: rgba(28, 34, 44, 0.9);
   background-image:
-    radial-gradient(ellipse 75% 55% at 85% 10%, rgba(108, 142, 255, 0.065), transparent 65%),
+    radial-gradient(ellipse 75% 55% at 85% 10%, rgba(122, 155, 255, 0.07), transparent 65%),
     repeating-linear-gradient(
       135deg,
-      rgba(232, 236, 242, 0.017) 0px,
-      rgba(232, 236, 242, 0.017) 1px,
+      rgba(241, 244, 248, 0.022) 0px,
+      rgba(241, 244, 248, 0.022) 1px,
       transparent 1px,
       transparent 10px
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(232, 236, 242, 0.011) 0px,
-      rgba(232, 236, 242, 0.011) 1px,
+      rgba(241, 244, 248, 0.014) 0px,
+      rgba(241, 244, 248, 0.014) 1px,
       transparent 1px,
       transparent 10px
     );
@@ -143,15 +143,15 @@
 
 .bg-weave-alt {
   position: relative;
-  background-color: #141921;
+  background-color: #212835;
   background-image:
-    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(108, 142, 255, 0.045), transparent 70%),
-    linear-gradient(to right, rgba(232, 236, 242, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(232, 236, 242, 0.022) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(122, 155, 255, 0.055), transparent 70%),
+    linear-gradient(to right, rgba(241, 244, 248, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 244, 248, 0.026) 1px, transparent 1px),
     repeating-linear-gradient(
       135deg,
-      rgba(232, 236, 242, 0.012) 0px,
-      rgba(232, 236, 242, 0.012) 1px,
+      rgba(241, 244, 248, 0.014) 0px,
+      rgba(241, 244, 248, 0.014) 1px,
       transparent 1px,
       transparent 14px
     );
@@ -159,10 +159,10 @@
 }
 
 .bg-weave-card {
-  background-color: #1A2029;
+  background-color: #262E3C;
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(232, 236, 242, 0.026) 1px, transparent 0),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.02) 0%, transparent 55%);
+    radial-gradient(circle at 1px 1px, rgba(241, 244, 248, 0.03) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.028) 0%, transparent 55%);
   background-size: 20px 20px, 100% 100%;
 }
 

@@ -250,7 +250,7 @@ export default function Home() {
                         {project.techTags.slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="border border-strong bg-[#141921] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
+                            className="border border-strong bg-[#1D2430] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
                           >
                             {tag}
                           </span>
