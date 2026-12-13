@@ -205,58 +205,87 @@
   }
 }
 
-/* Soft luminous live backlight behind the homepage portrait card */
+/* Soft luminous live backlight clearly visible outside the portrait frame */
 @keyframes portrait-breathe {
   0%, 100% {
-    transform: scale(0.97) translate3d(0, 0, 0);
-    opacity: 0.72;
+    transform: scale(0.96) translate3d(-4px, -4px, 0);
+    opacity: 0.78;
   }
   50% {
-    transform: scale(1.05) translate3d(4px, -6px, 0);
+    transform: scale(1.06) translate3d(8px, 6px, 0);
     opacity: 1;
   }
 }
 
 @keyframes portrait-shift {
   0%, 100% {
-    transform: scale(1) translate3d(0, 0, 0);
-    opacity: 0.55;
+    transform: scale(1) translate3d(6px, 4px, 0);
+    opacity: 0.65;
   }
   50% {
-    transform: scale(1.06) translate3d(-6px, 6px, 0);
-    opacity: 0.9;
+    transform: scale(1.08) translate3d(-8px, -8px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-edge-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 36px 4px rgba(82, 138, 240, 0.24),
+      0 0 80px 16px rgba(130, 182, 255, 0.2),
+      0 18px 40px -20px rgba(32, 39, 51, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 52px 8px rgba(82, 138, 240, 0.36),
+      0 0 110px 24px rgba(130, 182, 255, 0.28),
+      0 22px 46px -20px rgba(32, 39, 51, 0.15);
   }
 }
 
 .portrait-glow {
   position: absolute;
   pointer-events: none;
-  border-radius: 9999px;
+  border-radius: 28px;
   will-change: transform, opacity;
+  z-index: 0;
 }
 
 .portrait-glow-a {
-  inset: -10%;
+  inset: -48px -42px -42px -48px;
   background: radial-gradient(
-    circle at 55% 42%,
-    rgba(96, 152, 245, 0.26) 0%,
-    rgba(130, 178, 250, 0.12) 40%,
-    transparent 70%
+    circle at 30% 28%,
+    rgba(74, 134, 245, 0.42) 0%,
+    rgba(116, 172, 255, 0.22) 45%,
+    transparent 74%
   );
-  filter: blur(28px);
-  animation: portrait-breathe 7.5s ease-in-out infinite;
+  filter: blur(36px);
+  animation: portrait-breathe 6s ease-in-out infinite;
 }
 
 .portrait-glow-b {
-  inset: -6%;
+  inset: -42px -48px -48px -42px;
   background: radial-gradient(
-    circle at 38% 68%,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(82, 120, 199, 0.14) 44%,
-    transparent 72%
+    circle at 72% 74%,
+    rgba(96, 165, 255, 0.38) 0%,
+    rgba(162, 205, 255, 0.2) 45%,
+    transparent 74%
   );
-  filter: blur(22px);
-  animation: portrait-shift 9.5s ease-in-out infinite;
+  filter: blur(32px);
+  animation: portrait-shift 7.5s ease-in-out infinite;
+}
+
+.portrait-card-glow {
+  animation: portrait-edge-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-card-glow {
+    animation: none;
+    box-shadow:
+      0 0 40px 4px rgba(82, 138, 240, 0.26),
+      0 0 88px 16px rgba(130, 182, 255, 0.2);
+  }
 }
 
 /* Continuous slow-moving ambient washes for light self-pattern backdrop */

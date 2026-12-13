@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { GeometricAccent } from '../components/GeometricAccent';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { credentials } from '../data/credentials';
@@ -160,26 +159,12 @@ export default function Home() {
               </div>
 
               <div className="relative lg:col-span-5">
-                {/* Restrained floating geometric accents */}
-                <motion.span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-4 -right-3 hidden h-7 w-7 border border-accent/30 bg-white/50 sm:block"
-                  animate={{ y: [0, -8, 0], rotate: [0, 6, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <motion.span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-3 -left-4 hidden h-3 w-3 rounded-full border border-accent/40 bg-accent/15 sm:block"
-                  animate={{ y: [0, 7, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                />
                 <Reveal immediate delay={0.16} y={24}>
                   <div className="relative">
-                    {/* Soft luminous live backlight behind portrait */}
+                    {/* Live luminous outer glow extending around the portrait frame */}
                     <div className="portrait-glow portrait-glow-a" aria-hidden="true" />
                     <div className="portrait-glow portrait-glow-b" aria-hidden="true" />
-                    <div className="tech-frame bg-weave-card relative z-10 aspect-[4/5] w-full overflow-hidden border border-strong p-8">
-                    <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />
+                    <div className="portrait-card-glow tech-frame relative z-10 aspect-[4/5] w-full overflow-hidden border border-strong bg-white p-8">
                     {profile.photoUrl ? (
                       <img
                         src={resolveAsset(profile.photoUrl)}
