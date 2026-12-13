@@ -1,14 +1,3 @@
-import { motion } from 'framer-motion';
-
-const NODES = [
-  { left: '12%', top: '24%', size: 4, duration: 14, delay: 0 },
-  { left: '28%', top: '68%', size: 3, duration: 18, delay: 1.5 },
-  { left: '54%', top: '18%', size: 3, duration: 16, delay: 0.8 },
-  { left: '72%', top: '76%', size: 4, duration: 20, delay: 2.2 },
-  { left: '86%', top: '34%', size: 3, duration: 15, delay: 1.1 },
-  { left: '42%', top: '82%', size: 3, duration: 19, delay: 0.4 },
-];
-
 export function AmbientBackdrop() {
   return (
     <div
@@ -45,31 +34,6 @@ export function AmbientBackdrop() {
           strokeDasharray="4 8"
         />
       </svg>
-
-      {/* Low-opacity slowly floating micro nodes */}
-      {NODES.map((node, i) => (
-        <motion.span
-          key={i}
-          className="absolute rounded-full border border-accent/25 bg-accent/15"
-          style={{
-            left: node.left,
-            top: node.top,
-            width: node.size,
-            height: node.size,
-          }}
-          animate={{
-            y: [0, -18, 0],
-            x: [0, i % 2 === 0 ? 8 : -8, 0],
-            opacity: [0.22, 0.55, 0.22],
-          }}
-          transition={{
-            duration: node.duration,
-            delay: node.delay,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      ))}
     </div>
   );
 }
