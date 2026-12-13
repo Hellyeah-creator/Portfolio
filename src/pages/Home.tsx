@@ -228,35 +228,38 @@ export default function Home() {
                 <Reveal key={project.slug} delay={idx * 0.06}>
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
+                    className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-7 transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
                   >
-                    <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden border-b border-hairline bg-[#141921] px-4 text-center">
-                      <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-35 transition-opacity duration-300 group-hover:opacity-65" />
-                      <span className="relative z-10 font-serif text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                        {project.title}
-                      </span>
-                      <span className="relative z-10 mt-2 font-mono text-[10px] tracking-[0.08em] uppercase text-faint">
-                        Project {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
                         <p className="framer-eyebrow text-[10px]">
                           {project.category} · {project.timeframe}
                         </p>
-                        <h3 className="mt-2.5 font-serif text-[21px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-accent">
-                          {project.title}
-                        </h3>
-                        <p className="mt-2 font-sans text-[13px] leading-[1.65] text-muted">
-                          {project.summary}
-                        </p>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                          aria-hidden="true"
+                        />
                       </div>
-                      <p className="mt-5 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-accent">
-                        <span>Read case study</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <h3 className="mt-3.5 font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                        {project.title}
+                      </h3>
+                      <p className="mt-3 font-sans text-[13.5px] leading-[1.68] text-muted">
+                        {project.summary}
                       </p>
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {project.techTags.slice(0, 4).map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-strong bg-[#141921] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
+                    <p className="mt-6 border-t border-hairline pt-4 font-mono text-[11px] font-medium text-accent">
+                      Read case study →
+                    </p>
                   </Link>
                 </Reveal>
               ))}

@@ -1,15 +1,19 @@
 import type { ReactNode } from 'react';
+import { CursorSpotlight } from '../components/CursorSpotlight';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 
 export function MainLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col text-ink">
+    <div className="relative flex min-h-screen flex-col text-ink">
+      <CursorSpotlight />
       <Navbar />
-      <main id="main-content" className="flex-1 overflow-x-clip">
+      <main id="main-content" className="relative z-10 flex-1 overflow-x-clip">
         {children}
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

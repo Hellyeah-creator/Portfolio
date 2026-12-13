@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { GeometricAccent } from '../components/GeometricAccent';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { pages } from '../data/pages';
@@ -89,35 +88,30 @@ export default function Projects() {
                 {filteredProjects.map((project, idx) => (
                   <Reveal key={project.slug} delay={(idx % 2) * 0.06}>
                     <article className="tech-frame bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55">
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden border-b border-hairline bg-[#141921] px-6 text-center"
-                      >
-                        <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-35 transition-opacity duration-300 group-hover:opacity-70" />
-                        {project.thumbnailUrl ? (
+                      {project.thumbnailUrl && (
+                        <Link
+                          to={`/projects/${project.slug}`}
+                          className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-[#141921]"
+                        >
                           <img
                             src={resolveAsset(project.thumbnailUrl)}
                             alt={project.title}
                             loading="lazy"
-                            className="relative z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
-                        ) : (
-                          <div className="relative z-10">
-                            <span className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                              {project.title}
-                            </span>
-                            <p className="mt-3 font-mono text-[10px] tracking-[0.1em] uppercase text-faint">
-                              {project.category} · {project.timeframe}
-                            </p>
-                          </div>
-                        )}
-                      </Link>
+                        </Link>
+                      )}
 
                       <div className="flex flex-1 flex-col justify-between p-7">
                         <div>
-                          <p className="framer-eyebrow text-[10px]">
-                            {project.category} · {project.timeframe}
-                          </p>
+                          <div className="flex items-center justify-between gap-3">
+                            <p className="framer-eyebrow text-[10px]">
+                              {project.category} · {project.timeframe}
+                            </p>
+                            <span className="font-mono text-[10px] text-faint">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                          </div>
                           <h2 className="mt-2.5 font-serif text-[25px] font-medium leading-[1.2] tracking-[-0.02em] text-ink">
                             <Link
                               to={`/projects/${project.slug}`}

@@ -201,6 +201,66 @@
   }
 }
 
+/* Interactive cursor spotlight: white core + Midnight Titanium accent halo */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background:
+    radial-gradient(
+      280px circle at var(--mx, 50vw) var(--my, 35vh),
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.018) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      600px circle at var(--mx, 50vw) var(--my, 35vh),
+      rgba(108, 142, 255, 0.095),
+      rgba(108, 142, 255, 0.025) 45%,
+      transparent 74%
+    );
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight {
+    display: none;
+  }
+}
+
+/* Subtle theme-matched background illumination when hovering sections */
+main section {
+  position: relative;
+}
+
+main section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 520ms ease;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      rgba(108, 142, 255, 0.085),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 50% 100%,
+      rgba(255, 255, 255, 0.025),
+      transparent 75%
+    );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main section:hover::before {
+    opacity: 1;
+  }
+}
+
 /* Technical corner tick marks */
 .tech-frame {
   position: relative;
