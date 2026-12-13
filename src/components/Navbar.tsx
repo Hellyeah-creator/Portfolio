@@ -99,12 +99,12 @@ export function Navbar() {
           <Link
             to="/"
             aria-label="VIT Chennai — Go to homepage"
-            className="ml-2 flex shrink-0 items-center pl-4 opacity-90 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-accent lg:ml-3 lg:pl-5"
+            className="ml-2 flex shrink-0 items-center pl-4 opacity-90 transition-all duration-200 hover:scale-[1.03] hover:opacity-100 focus-visible:outline-accent lg:ml-3 lg:pl-5"
           >
             <img
               src={resolveAsset('/vit-chennai-logo.jpg')}
               alt="VIT Chennai"
-              className="h-auto w-[108px] object-contain mix-blend-multiply lg:w-[120px]"
+              className="h-auto w-[112px] object-contain mix-blend-multiply lg:w-[122px]"
             />
           </Link>
         </div>
@@ -114,12 +114,12 @@ export function Navbar() {
           <Link
             to="/"
             aria-label="VIT Chennai — Go to homepage"
-            className="flex shrink-0 items-center opacity-90 transition-opacity hover:opacity-100"
+            className="flex shrink-0 items-center opacity-90 transition-all duration-200 hover:scale-[1.03] hover:opacity-100"
           >
             <img
               src={resolveAsset('/vit-chennai-logo.jpg')}
               alt="VIT Chennai"
-              className="h-auto w-[72px] object-contain mix-blend-multiply sm:w-[86px]"
+              className="h-auto w-[78px] object-contain mix-blend-multiply sm:w-[92px]"
             />
           </Link>
           <button
