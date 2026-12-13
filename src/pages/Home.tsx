@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { GeometricAccent } from '../components/GeometricAccent';
 import { PageTransition } from '../components/PageTransition';
@@ -12,6 +14,12 @@ import { getVisibleItems } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { resolveAsset } from '../utils/resolveAsset';
 
+const ROLE_LABELS = [
+  'Computer Science Undergraduate · VIT Chennai',
+  'Algorithms & Theoretical Computer Science',
+  'Systems & Embedded Engineering',
+] as const;
+
 export default function Home() {
   useDocumentMeta({
     title: 'Suyash Srivastava — Computer Science & Engineering',
@@ -19,6 +27,17 @@ export default function Home() {
       'Computer Science undergraduate at VIT Chennai exploring algorithms, computer systems, embedded engineering and practical software.',
     path: '/',
   });
+
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLE_LABELS.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, []);
 
   const featuredProjects = getVisibleItems(projects)
     .filter((p) => p.featuredOnHome)
@@ -77,9 +96,25 @@ export default function Home() {
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
                 <Reveal immediate delay={0}>
-                  <div className="inline-flex items-center gap-2.5 border border-hairline bg-surface/60 px-3 py-1">
-                    <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
-                    <span className="framer-eyebrow">{profile.introLabel}</span>
+                  <div className="inline-flex h-7 items-center gap-2.5 overflow-hidden border border-hairline bg-surface/80 px-3 backdrop-blur-xs">
+                    <motion.span
+                      className="h-1.5 w-1.5 shrink-0 bg-accent"
+                      aria-hidden="true"
+                      animate={{ opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={roleIndex}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="framer-eyebrow whitespace-nowrap"
+                      >
+                        {ROLE_LABELS[roleIndex]}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
                 </Reveal>
 
@@ -124,7 +159,20 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="relative lg:col-span-5">
+                {/* Restrained floating geometric accents */}
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-4 -right-3 hidden h-7 w-7 border border-accent/30 bg-white/50 sm:block"
+                  animate={{ y: [0, -8, 0], rotate: [0, 6, 0] }}
+                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-3 -left-4 hidden h-3 w-3 rounded-full border border-accent/40 bg-accent/15 sm:block"
+                  animate={{ y: [0, 7, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                />
                 <Reveal immediate delay={0.16} y={24}>
                   <div className="tech-frame bg-weave-card relative aspect-[4/5] w-full overflow-hidden border border-strong p-8">
                     <GeometricAccent className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />

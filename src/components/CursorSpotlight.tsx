@@ -7,7 +7,6 @@ export function CursorSpotlight() {
     const el = layerRef.current;
     if (!el) return;
 
-    // Only activate on fine-pointer desktop devices and respect reduced motion
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!isFinePointer || prefersReduced) return;
@@ -20,8 +19,8 @@ export function CursorSpotlight() {
     let visible = false;
 
     const update = () => {
-      currentX += (targetX - currentX) * 0.4;
-      currentY += (targetY - currentY) * 0.4;
+      currentX += (targetX - currentX) * 0.16;
+      currentY += (targetY - currentY) * 0.16;
       el.style.setProperty('--mx', `${currentX}px`);
       el.style.setProperty('--my', `${currentY}px`);
       if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
@@ -58,11 +57,5 @@ export function CursorSpotlight() {
     };
   }, []);
 
-  return (
-    <div
-      ref={layerRef}
-      aria-hidden="true"
-      className="cursor-spotlight"
-    />
-  );
+  return <div ref={layerRef} aria-hidden="true" className="cursor-spotlight-light" />;
 }
