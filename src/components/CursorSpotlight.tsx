@@ -20,8 +20,8 @@ export function CursorSpotlight() {
     let visible = false;
 
     const update = () => {
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
+      currentX += (targetX - currentX) * 0.4;
+      currentY += (targetY - currentY) * 0.4;
       el.style.setProperty('--mx', `${currentX}px`);
       el.style.setProperty('--my', `${currentY}px`);
       if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {

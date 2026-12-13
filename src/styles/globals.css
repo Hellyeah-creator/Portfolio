@@ -201,26 +201,25 @@
   }
 }
 
-/* Interactive cursor spotlight: white core + Midnight Titanium accent halo */
+/* Interactive cursor spotlight: tight ~0.5cm white core + subtle Midnight Titanium halo */
 .cursor-spotlight {
   position: fixed;
   inset: 0;
   z-index: 20;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity 250ms ease;
   background:
     radial-gradient(
-      280px circle at var(--mx, 50vw) var(--my, 35vh),
-      rgba(255, 255, 255, 0.075),
-      rgba(255, 255, 255, 0.018) 45%,
-      transparent 72%
+      22px circle at var(--mx, 50vw) var(--my, 35vh),
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
     ),
     radial-gradient(
-      600px circle at var(--mx, 50vw) var(--my, 35vh),
-      rgba(108, 142, 255, 0.095),
-      rgba(108, 142, 255, 0.025) 45%,
-      transparent 74%
+      48px circle at var(--mx, 50vw) var(--my, 35vh),
+      rgba(108, 142, 255, 0.18),
+      transparent 100%
     );
 }
 
