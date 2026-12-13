@@ -20,19 +20,25 @@ interface OrbitConfig {
   startPhase: number;
 }
 
-// Six identical elliptical orbits equally spaced every 30° (0°, 30°, 60°, 90°, 120°, 150°)
-const STAGE_W = 720;
-const STAGE_H = 620;
+// Three clean, balanced intersecting elliptical orbits (2 evenly spaced nodes per orbit)
+const STAGE_W = 920;
+const STAGE_H = 560;
 const CX = STAGE_W / 2;
 const CY = STAGE_H / 2;
 
 const ORBITS: OrbitConfig[] = [
-  { rx: 285, ry: 108, angleDeg: 0, speed: 0.13, startPhase: 0.1 },
-  { rx: 285, ry: 108, angleDeg: 30, speed: -0.115, startPhase: 1.15 },
-  { rx: 285, ry: 108, angleDeg: 60, speed: 0.105, startPhase: 2.2 },
-  { rx: 285, ry: 108, angleDeg: 90, speed: -0.125, startPhase: 3.25 },
-  { rx: 285, ry: 108, angleDeg: 120, speed: 0.11, startPhase: 4.3 },
-  { rx: 285, ry: 108, angleDeg: 150, speed: -0.12, startPhase: 5.35 },
+  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: 0.25 },
+  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: Math.PI + 0.25 },
+  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: 1.1 },
+  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: Math.PI + 1.1 },
+  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: 2.15 },
+  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: Math.PI + 2.15 },
+];
+
+const VISUAL_ORBITS = [
+  { rx: 370, ry: 118, angleDeg: 0, nodeIndices: [0, 1] },
+  { rx: 345, ry: 126, angleDeg: 24, nodeIndices: [2, 3] },
+  { rx: 335, ry: 124, angleDeg: -24, nodeIndices: [4, 5] },
 ];
 
 function getOrbitPoint(cfg: OrbitConfig, t: number) {
@@ -167,29 +173,29 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
 
   return (
     <div>
-      {/* DESKTOP / TABLET: Symmetric 6-Orbit Glass Pearl Composition */}
+      {/* DESKTOP / TABLET: Clean 3-Orbit Glass Pearl Composition */}
       <div
         ref={stageRef}
-        className="relative mx-auto hidden h-[560px] w-full max-w-[720px] md:block lg:h-[620px]"
+        className="relative mx-auto hidden h-[500px] w-full max-w-[920px] md:block lg:h-[560px]"
       >
-        {/* Six equally-angled intersecting elliptical orbits (every 30°) */}
+        {/* Three clean intersecting elliptical orbital paths */}
         <svg
           viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {items.map((item, idx) => {
-            const cfg = ORBITS[idx % ORBITS.length];
-            const active = hoveredIdx === idx;
+          {VISUAL_ORBITS.map((orbit, idx) => {
+            const active =
+              hoveredIdx !== null && orbit.nodeIndices.includes(hoveredIdx);
             return (
               <ellipse
-                key={item.to}
+                key={idx}
                 cx={CX}
                 cy={CY}
-                rx={cfg.rx}
-                ry={cfg.ry}
-                transform={`rotate(${cfg.angleDeg} ${CX} ${CY})`}
+                rx={orbit.rx}
+                ry={orbit.ry}
+                transform={`rotate(${orbit.angleDeg} ${CX} ${CY})`}
                 fill="none"
                 stroke={
                   active

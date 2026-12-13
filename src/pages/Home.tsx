@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Code2, ExternalLink, FileText, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, ExternalLink, FileText } from 'lucide-react';
 import { KineticHeading } from '../components/KineticHeading';
 import { MagneticWrap } from '../components/MagneticWrap';
 import { OrbitalOverview } from '../components/OrbitalOverview';
@@ -370,33 +370,6 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* 04 / CONVERSATION */}
-        <section className="bg-weave-base py-20 lg:py-24">
-          <div className="framer-container">
-            <Reveal>
-              <div className="tech-frame bg-weave-card flex flex-col justify-between gap-8 border border-strong p-8 md:flex-row md:items-center md:p-12">
-                <div className="max-w-[52ch]">
-                  <p className="framer-eyebrow">04 / Conversation</p>
-                  <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[40px]">
-                    Let’s Connect.
-                  </h2>
-                  <p className="mt-3 font-sans text-[15px] leading-[1.7] text-muted">
-                    Interested in research, engineering, software development, or meaningful technical collaboration?
-                  </p>
-                </div>
-
-                <MagneticWrap>
-                  <Link to="/contact" className="titanium-btn-primary shrink-0">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Get in Touch</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </MagneticWrap>
-              </div>
-            </Reveal>
           </div>
         </section>
       </div>
