@@ -208,11 +208,10 @@ export default function Contact() {
 
             {/* Affiliation Section */}
             <Reveal delay={0.12}>
-              <div className="mt-16 grid gap-6 border-t border-hairline pt-12 md:grid-cols-12 md:items-start md:gap-12">
+              <div className="mt-16 grid gap-6 border-t border-hairline pt-12 md:grid-cols-12 md:items-center md:gap-12">
                 <div className="md:col-span-4">
-                  <p className="framer-eyebrow text-[10px] text-muted">Affiliation</p>
-                  <p className="mt-1.5 font-serif text-[26px] font-normal leading-[1.15] text-ink sm:text-[30px]">
-                    {profile.location}
+                  <p className="framer-eyebrow text-[15px] font-semibold tracking-[0.12em] text-muted sm:text-[16px]">
+                    Affiliation
                   </p>
                 </div>
                 <div className="md:col-span-8">
