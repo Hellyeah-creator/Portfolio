@@ -45,21 +45,13 @@ export function Navbar() {
       <div className="framer-container flex h-[76px] items-center justify-between gap-4">
         <Link
           to="/"
-          className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-accent sm:gap-3"
+          className="group flex min-w-0 flex-col leading-tight focus-visible:outline-accent"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center border border-strong bg-surface font-mono text-[11px] font-medium tracking-[0.04em] text-accent transition-colors group-hover:border-accent"
-          >
-            SS
+          <span className="truncate font-serif text-[22px] font-normal tracking-[-0.02em] text-ink transition-colors group-hover:text-accent sm:text-[26px]">
+            {profile.name}
           </span>
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-sans text-[12px] font-semibold tracking-[0.05em] uppercase text-ink transition-colors group-hover:text-accent sm:text-[13px]">
-              {profile.name}
-            </span>
-            <span className="mt-0.5 truncate font-mono text-[9.5px] tracking-[0.05em] uppercase text-faint sm:text-[10px]">
-              CS Undergraduate · VIT Chennai
-            </span>
+          <span className="mt-0.5 truncate font-sans text-[11px] font-normal text-muted">
+            {profile.introLabel}
           </span>
         </Link>
 
