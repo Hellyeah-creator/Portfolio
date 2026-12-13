@@ -3,10 +3,12 @@ import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { CursorSpotlight } from '../components/CursorSpotlight';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
+import { ScrollProgressBar } from '../components/ScrollProgressBar';
 
 export function MainLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex min-h-screen flex-col text-ink">
+      <ScrollProgressBar />
       <AmbientBackdrop />
       <CursorSpotlight />
       <Navbar />

@@ -2,8 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { KineticHeading } from '../components/KineticHeading';
+import { MagneticWrap } from '../components/MagneticWrap';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
+import { SectionDivider } from '../components/SectionDivider';
+import { TiltCard } from '../components/TiltCard';
+import { TitaniumSculpture } from '../components/TitaniumSculpture';
 import { credentials } from '../data/credentials';
 import { experiences } from '../data/experience';
 import { profile } from '../data/profile';
@@ -117,11 +122,12 @@ export default function Home() {
                   </div>
                 </Reveal>
 
-                <Reveal immediate delay={0.07}>
-                  <h1 className="mt-5 font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-[42px] md:text-[48px] lg:text-[58px]">
-                    {profile.tagline}
-                  </h1>
-                </Reveal>
+                <KineticHeading
+                  as="h1"
+                  text={profile.tagline}
+                  delay={0.08}
+                  className="mt-5 font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-[42px] md:text-[48px] lg:text-[58px]"
+                />
 
                 <Reveal immediate delay={0.13}>
                   <p className="mt-6 max-w-[58ch] font-sans text-[15px] leading-[1.72] text-muted md:text-[16px]">
@@ -142,18 +148,22 @@ export default function Home() {
 
                 <Reveal immediate delay={0.25}>
                   <div className="mt-9 flex flex-wrap items-center gap-4">
-                    <Link to="/projects" className="titanium-btn-primary">
-                      <span>Explore Projects</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                    <a
-                      href={resolveAsset(profile.resumePath)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="titanium-btn-secondary"
-                    >
-                      View Resume
-                    </a>
+                    <MagneticWrap>
+                      <Link to="/projects" className="titanium-btn-primary">
+                        <span>Explore Projects</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </MagneticWrap>
+                    <MagneticWrap strength={0.14}>
+                      <a
+                        href={resolveAsset(profile.resumePath)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="titanium-btn-secondary"
+                      >
+                        View Resume
+                      </a>
+                    </MagneticWrap>
                   </div>
                 </Reveal>
               </div>
@@ -196,11 +206,50 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 01 / EXPLORE PAGES */}
+        {/* 01 / ENGINEERING PHILOSOPHY + INTERACTIVE 3D SCULPTURE */}
         <section className="bg-weave-alt border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-7">
+                <Reveal>
+                  <p className="framer-eyebrow">01 / Perspective</p>
+                  <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-[38px]">
+                    {profile.introductionTitle}
+                  </h2>
+                  <p className="mt-5 max-w-[60ch] font-sans text-[15px] leading-[1.75] text-secondary">
+                    {profile.introductionParagraphs[0]}
+                  </p>
+                  <p className="mt-4 max-w-[60ch] font-sans text-[15px] leading-[1.75] text-muted">
+                    {profile.introductionParagraphs[1]}
+                  </p>
+                  <SectionDivider className="mt-8" />
+                  <div className="mt-6 flex flex-wrap items-center gap-8 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                    <span>
+                      <strong className="font-semibold text-ink">{profile.cgpa}</strong> CGPA
+                    </span>
+                    <span>
+                      <strong className="font-semibold text-ink">{interestsCount}</strong> Research Areas
+                    </span>
+                    <span>
+                      <strong className="font-semibold text-ink">{credentialsCount}</strong> Credentials
+                    </span>
+                  </div>
+                </Reveal>
+              </div>
+              <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                <Reveal delay={0.12} y={20}>
+                  <TitaniumSculpture />
+                </Reveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 02 / EXPLORE PAGES */}
+        <section className="bg-weave-base border-b border-hairline py-20 lg:py-24">
+          <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">01 / Overview</p>
+              <p className="framer-eyebrow">02 / Overview</p>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[38px]">
                 Explore the Portfolio
               </h2>
@@ -209,44 +258,46 @@ export default function Home() {
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {overviewCards.map((card, idx) => (
                 <Reveal key={card.to} delay={idx * 0.06}>
-                  <Link
-                    to={card.to}
-                    className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-8 transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="framer-eyebrow">
-                          {card.index} / {card.eyebrow}
-                        </span>
-                        <ArrowUpRight
-                          className="h-4 w-4 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                          aria-hidden="true"
-                        />
+                  <TiltCard maxTilt={2.6} className="h-full">
+                    <Link
+                      to={card.to}
+                      className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-8 transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="framer-eyebrow">
+                            {card.index} / {card.eyebrow}
+                          </span>
+                          <ArrowUpRight
+                            className="h-4 w-4 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <h3 className="mt-4 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                          {card.title}
+                        </h3>
+                        <p className="mt-3 font-sans text-[14px] leading-[1.7] text-muted">
+                          {card.description}
+                        </p>
                       </div>
-                      <h3 className="mt-4 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                        {card.title}
-                      </h3>
-                      <p className="mt-3 font-sans text-[14px] leading-[1.7] text-muted">
-                        {card.description}
+                      <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.04em] text-accent">
+                        {card.meta} →
                       </p>
-                    </div>
-                    <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.04em] text-accent">
-                      {card.meta} →
-                    </p>
-                  </Link>
+                    </Link>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 02 / SELECTED WORK HIGHLIGHT */}
-        <section className="bg-weave-base border-b border-hairline py-20 lg:py-24">
+        {/* 03 / SELECTED WORK HIGHLIGHT */}
+        <section className="bg-weave-alt border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
-                  <p className="framer-eyebrow">02 / Selected Work</p>
+                  <p className="framer-eyebrow">03 / Selected Work</p>
                   <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[38px]">
                     Featured Projects
                   </h2>
@@ -264,54 +315,56 @@ export default function Home() {
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {featuredProjects.map((project, idx) => (
                 <Reveal key={project.slug} delay={idx * 0.06}>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-7 transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="framer-eyebrow text-[10px]">
-                          {project.category} · {project.timeframe}
+                  <TiltCard maxTilt={3} className="h-full">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-7 transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="framer-eyebrow text-[10px]">
+                            {project.category} · {project.timeframe}
+                          </p>
+                          <ArrowUpRight
+                            className="h-4 w-4 shrink-0 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <h3 className="mt-3.5 font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                          {project.title}
+                        </h3>
+                        <p className="mt-3 font-sans text-[13.5px] leading-[1.68] text-muted">
+                          {project.summary}
                         </p>
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                          aria-hidden="true"
-                        />
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {project.techTags.slice(0, 4).map((tag) => (
+                            <span
+                              key={tag}
+                              className="border border-strong bg-[#F0F1EF] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <h3 className="mt-3.5 font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                        {project.title}
-                      </h3>
-                      <p className="mt-3 font-sans text-[13.5px] leading-[1.68] text-muted">
-                        {project.summary}
+                      <p className="mt-6 border-t border-hairline pt-4 font-mono text-[11px] font-medium text-accent">
+                        Read case study →
                       </p>
-                      <div className="mt-5 flex flex-wrap gap-1.5">
-                        {project.techTags.slice(0, 4).map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-strong bg-[#F0F1EF] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <p className="mt-6 border-t border-hairline pt-4 font-mono text-[11px] font-medium text-accent">
-                      Read case study →
-                    </p>
-                  </Link>
+                    </Link>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 03 / CONVERSATION */}
-        <section className="bg-weave-alt py-20 lg:py-24">
+        {/* 04 / CONVERSATION */}
+        <section className="bg-weave-base py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
               <div className="tech-frame bg-weave-card flex flex-col justify-between gap-8 border border-strong p-8 md:flex-row md:items-center md:p-12">
                 <div className="max-w-[52ch]">
-                  <p className="framer-eyebrow">03 / Conversation</p>
+                  <p className="framer-eyebrow">04 / Conversation</p>
                   <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[40px]">
                     Let’s Connect.
                   </h2>
@@ -320,10 +373,12 @@ export default function Home() {
                   </p>
                 </div>
 
-                <Link to="/contact" className="titanium-btn-primary shrink-0">
-                  <span>Get in Touch</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <MagneticWrap>
+                  <Link to="/contact" className="titanium-btn-primary shrink-0">
+                    <span>Get in Touch</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </MagneticWrap>
               </div>
             </Reveal>
           </div>

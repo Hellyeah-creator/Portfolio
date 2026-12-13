@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { KineticHeading } from '../components/KineticHeading';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
+import { TiltCard } from '../components/TiltCard';
 import { pages } from '../data/pages';
 import { projects } from '../data/projects';
 import { getVisibleItems } from '../data/siteConfig';
@@ -40,9 +42,11 @@ export default function Projects() {
           <div className="framer-container relative z-10">
             <Reveal immediate>
               <p className="framer-eyebrow">{pages.projects.header.eyebrow}</p>
-              <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
-                {pages.projects.header.title}
-              </h1>
+              <KineticHeading
+                as="h1"
+                text={pages.projects.header.title}
+                className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]"
+              />
               <p className="mt-5 max-w-[62ch] font-sans text-[15px] leading-[1.75] text-muted md:text-[16px]">
                 {pages.projects.header.description}
               </p>
@@ -87,7 +91,8 @@ export default function Projects() {
               <div className="grid gap-8 md:grid-cols-2">
                 {filteredProjects.map((project, idx) => (
                   <Reveal key={project.slug} delay={(idx % 2) * 0.06}>
-                    <article className="tech-frame bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:-translate-y-0.5 hover:border-accent/55">
+                    <TiltCard maxTilt={2.6} className="h-full">
+                    <article className="tech-frame bg-weave-card group flex h-full flex-col border border-hairline transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]">
                       {project.thumbnailUrl && (
                         <Link
                           to={`/projects/${project.slug}`}
@@ -168,6 +173,7 @@ export default function Projects() {
                         </div>
                       </div>
                     </article>
+                    </TiltCard>
                   </Reveal>
                 ))}
               </div>
