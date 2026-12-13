@@ -89,21 +89,35 @@ export default function Experience() {
                 {filteredExperiences.map((exp, idx) => (
                   <Reveal key={exp.id} delay={idx * 0.06}>
                     <article className="grid gap-6 py-10 md:grid-cols-12 md:gap-10">
-                      <div className="md:col-span-4">
-                        <span className="framer-eyebrow text-[10px]">{exp.type}</span>
-                        <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-[14px] font-medium text-ink">
-                          <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      <div className="flex flex-col gap-2.5 md:col-span-4 md:border-r md:border-hairline md:pr-8">
+                        <span className="framer-eyebrow inline-flex w-fit items-center border border-accent/25 bg-[#E9EFF8] px-2.5 py-0.5 text-[10px]">
+                          {exp.type}
+                        </span>
+                        <p className="mt-1 flex items-center gap-2 font-sans text-[14px] font-medium text-ink">
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                           <span>{exp.startDate} – {exp.endDate ?? 'Present'}</span>
                         </p>
                         {exp.statusNote && (
-                          <p className="mt-1 font-mono text-[11px] text-accent">
+                          <p className="font-mono text-[11px] text-accent">
                             {exp.statusNote}
                           </p>
                         )}
-                        <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-faint">
-                          <MapPin className="h-3 w-3" aria-hidden="true" />
+                        <p className="flex items-center gap-2 font-mono text-[11.5px] text-muted">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
                           <span>{exp.location}</span>
                         </p>
+                        {exp.technologies && exp.technologies.length > 0 && (
+                          <div className="mt-3 hidden flex-wrap gap-1.5 border-t border-hairline pt-4 md:flex">
+                            {exp.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-sm border border-hairline bg-[#F3F4F2] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="md:col-span-8">
@@ -136,11 +150,11 @@ export default function Experience() {
                           </ul>
                         )}
                         {exp.technologies && exp.technologies.length > 0 && (
-                          <div className="mt-5 flex flex-wrap gap-1.5">
+                          <div className="mt-5 flex flex-wrap gap-1.5 md:hidden">
                             {exp.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="border border-strong bg-[#F0F1EF] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                                className="rounded-sm border border-hairline bg-[#F3F4F2] px-2.5 py-0.5 font-mono text-[11px] text-secondary"
                               >
                                 {tech}
                               </span>
