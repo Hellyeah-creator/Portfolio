@@ -4,11 +4,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Code2, ExternalLink, FileText, Mail } from 'lucide-react';
 import { KineticHeading } from '../components/KineticHeading';
 import { MagneticWrap } from '../components/MagneticWrap';
+import { OrbitalOverview } from '../components/OrbitalOverview';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { SectionDivider } from '../components/SectionDivider';
 import { TiltCard } from '../components/TiltCard';
-import { TitaniumSculpture } from '../components/TitaniumSculpture';
 import { credentials } from '../data/credentials';
 import { experiences } from '../data/experience';
 import { profile } from '../data/profile';
@@ -223,46 +223,42 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 01 / ENGINEERING PHILOSOPHY + INTERACTIVE 3D SCULPTURE */}
+        {/* 01 / PERSPECTIVE */}
         <section className="bg-weave-alt border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-7">
-                <Reveal>
-                  <p className="framer-eyebrow">01 / Perspective</p>
-                  <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-[38px]">
-                    {profile.introductionTitle}
-                  </h2>
-                  <p className="mt-5 max-w-[60ch] font-sans text-[15px] leading-[1.75] text-secondary">
-                    {profile.introductionParagraphs[0]}
-                  </p>
-                  <p className="mt-4 max-w-[60ch] font-sans text-[15px] leading-[1.75] text-muted">
-                    {profile.introductionParagraphs[1]}
-                  </p>
-                  <SectionDivider className="mt-8" />
-                  <div className="mt-6 flex flex-wrap items-center gap-8 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
-                    <span>
-                      <strong className="font-semibold text-ink">{profile.cgpa}</strong> CGPA
-                    </span>
-                    <span>
-                      <strong className="font-semibold text-ink">{interestsCount}</strong> Research Areas
-                    </span>
-                    <span>
-                      <strong className="font-semibold text-ink">{credentialsCount}</strong> Credentials
-                    </span>
-                  </div>
-                </Reveal>
+            <Reveal>
+              <div className="max-w-[70ch]">
+                <p className="framer-eyebrow">01 / Perspective</p>
+                <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-ink md:text-[38px]">
+                  {profile.introductionTitle}
+                </h2>
+                <p className="mt-5 font-sans text-[15px] leading-[1.75] text-secondary">
+                  {profile.introductionParagraphs[0]}
+                </p>
+                <p className="mt-4 font-sans text-[15px] leading-[1.75] text-muted">
+                  {profile.introductionParagraphs[1]}
+                </p>
+                <SectionDivider className="mt-8" />
+                <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                  <span>
+                    <strong className="font-semibold text-ink">{profile.cgpa}</strong> CGPA
+                  </span>
+                  <span>
+                    <strong className="font-semibold text-ink">{interestsCount}</strong> Research Areas
+                  </span>
+                  <span>
+                    <strong className="font-semibold text-ink">{projectsCount}</strong> Projects
+                  </span>
+                  <span>
+                    <strong className="font-semibold text-ink">{credentialsCount}</strong> Credentials
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                <Reveal delay={0.12} y={20}>
-                  <TitaniumSculpture />
-                </Reveal>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* 02 / EXPLORE PAGES */}
+        {/* 02 / INTERACTIVE ORBITAL PORTFOLIO NAVIGATION */}
         <section className="bg-weave-base border-b border-hairline py-20 lg:py-24">
           <div className="framer-container">
             <Reveal>
@@ -270,40 +266,13 @@ export default function Home() {
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[38px]">
                 Explore the Portfolio
               </h2>
+              <p className="mt-3 max-w-[58ch] font-sans text-[14.5px] leading-[1.68] text-muted">
+                Hover over any orbiting node to pause and inspect the section, or click to navigate directly.
+              </p>
             </Reveal>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {overviewCards.map((card, idx) => (
-                <Reveal key={card.to} delay={idx * 0.06}>
-                  <TiltCard maxTilt={2.6} className="h-full">
-                    <Link
-                      to={card.to}
-                      className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-8 transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-4">
-                          <span className="framer-eyebrow">
-                            {card.index} / {card.eyebrow}
-                          </span>
-                          <ArrowUpRight
-                            className="h-4 w-4 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <h3 className="mt-4 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                          {card.title}
-                        </h3>
-                        <p className="mt-3 font-sans text-[14px] leading-[1.7] text-muted">
-                          {card.description}
-                        </p>
-                      </div>
-                      <p className="mt-6 font-mono text-[11px] font-medium tracking-[0.04em] text-accent">
-                        {card.meta} →
-                      </p>
-                    </Link>
-                  </TiltCard>
-                </Reveal>
-              ))}
+            <div className="mt-10 lg:mt-12">
+              <OrbitalOverview items={overviewCards} />
             </div>
           </div>
         </section>
