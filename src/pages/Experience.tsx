@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Briefcase, Calendar, MapPin } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { experiences } from '../data/experience';
@@ -36,7 +37,10 @@ export default function Experience() {
           <div className="hero-ambient" aria-hidden="true" />
           <div className="framer-container relative z-10">
             <Reveal immediate>
-              <p className="framer-eyebrow">{pages.experience.header.eyebrow}</p>
+              <div className="inline-flex items-center gap-2">
+                <Briefcase className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">{pages.experience.header.eyebrow}</p>
+              </div>
               <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
                 {pages.experience.header.title}
               </h1>
@@ -87,16 +91,18 @@ export default function Experience() {
                     <article className="grid gap-6 py-10 md:grid-cols-12 md:gap-10">
                       <div className="md:col-span-4">
                         <span className="framer-eyebrow text-[10px]">{exp.type}</span>
-                        <p className="mt-2 font-sans text-[14px] font-medium text-ink">
-                          {exp.startDate} – {exp.endDate ?? 'Present'}
+                        <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-[14px] font-medium text-ink">
+                          <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                          <span>{exp.startDate} – {exp.endDate ?? 'Present'}</span>
                         </p>
                         {exp.statusNote && (
                           <p className="mt-1 font-mono text-[11px] text-accent">
                             {exp.statusNote}
                           </p>
                         )}
-                        <p className="mt-1 font-mono text-[11px] text-faint">
-                          {exp.location}
+                        <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-faint">
+                          <MapPin className="h-3 w-3" aria-hidden="true" />
+                          <span>{exp.location}</span>
                         </p>
                       </div>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, ExternalLink, FileText, Mail } from 'lucide-react';
 import { KineticHeading } from '../components/KineticHeading';
 import { MagneticWrap } from '../components/MagneticWrap';
 import { PageTransition } from '../components/PageTransition';
@@ -181,7 +181,8 @@ export default function Home() {
                         rel="noopener noreferrer"
                         className="titanium-btn-secondary"
                       >
-                        View Resume
+                        <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span>View Resume</span>
                       </a>
                     </MagneticWrap>
                   </div>
@@ -332,10 +333,7 @@ export default function Home() {
               {featuredProjects.map((project, idx) => (
                 <Reveal key={project.slug} delay={idx * 0.06}>
                   <TiltCard maxTilt={3} className="h-full">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-7 transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]"
-                    >
+                    <div className="tech-frame bg-weave-card group flex h-full flex-col justify-between border border-hairline p-7 transition-all duration-250 hover:border-accent/55 hover:shadow-[0_12px_32px_-18px_rgba(32,39,51,0.16)]">
                       <div>
                         <div className="flex items-center justify-between gap-3">
                           <p className="framer-eyebrow text-[10px]">
@@ -347,7 +345,9 @@ export default function Home() {
                           />
                         </div>
                         <h3 className="mt-3.5 font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                          {project.title}
+                          <Link to={`/projects/${project.slug}`}>
+                            {project.title}
+                          </Link>
                         </h3>
                         <p className="mt-3 font-sans text-[13.5px] leading-[1.68] text-muted">
                           {project.summary}
@@ -356,17 +356,47 @@ export default function Home() {
                           {project.techTags.slice(0, 4).map((tag) => (
                             <span
                               key={tag}
-                              className="border border-strong bg-[#F0F1EF] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
+                              className="rounded-sm border border-strong bg-[#F0F1EF] px-2 py-0.5 font-mono text-[10.5px] text-secondary"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <p className="mt-6 border-t border-hairline pt-4 font-mono text-[11px] font-medium text-accent">
-                        Read case study →
-                      </p>
-                    </Link>
+                      <div className="mt-6 flex flex-col gap-2 border-t border-hairline pt-4">
+                        <Link
+                          to={`/projects/${project.slug}`}
+                          className="inline-flex items-center justify-between rounded-md border border-accent/25 bg-[#E9EFF8] px-3.5 py-2 font-sans text-[12.5px] font-medium text-ink transition-colors hover:border-accent hover:bg-[#DFE8F5]"
+                        >
+                          <span>Read case study</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                        </Link>
+                        <div className="flex gap-2">
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex flex-1 items-center justify-between rounded-md border border-hairline bg-white px-3 py-1.5 font-sans text-[12px] font-medium text-ink transition-colors hover:border-strong"
+                            >
+                              <span>Repository</span>
+                              <Code2 className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                            </a>
+                          )}
+                          {project.liveDemoUrl && (
+                            <a
+                              href={project.liveDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center rounded-md border border-hairline bg-white px-2.5 py-1.5 text-muted transition-colors hover:border-strong hover:text-accent"
+                              aria-label={`${project.title} live site`}
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
                   </TiltCard>
                 </Reveal>
               ))}
@@ -391,6 +421,7 @@ export default function Home() {
 
                 <MagneticWrap>
                   <Link to="/contact" className="titanium-btn-primary shrink-0">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
                     <span>Get in Touch</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

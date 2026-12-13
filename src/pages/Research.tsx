@@ -1,3 +1,4 @@
+import { Compass, FileText, FlaskConical } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { PublicationCard } from '../components/PublicationCard';
 import { Reveal } from '../components/Reveal';
@@ -30,7 +31,10 @@ export default function Research() {
           <div className="hero-ambient" aria-hidden="true" />
           <div className="framer-container relative z-10">
             <Reveal immediate>
-              <p className="framer-eyebrow">{pages.research.header.eyebrow}</p>
+              <div className="inline-flex items-center gap-2">
+                <FlaskConical className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">{pages.research.header.eyebrow}</p>
+              </div>
               <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
                 {pages.research.header.title}
               </h1>
@@ -83,7 +87,10 @@ export default function Research() {
         <section className="bg-weave-base border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">02 / Manuscripts</p>
+              <div className="inline-flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">02 / Manuscripts</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 {pages.research.publicationsSection.title}
               </h2>
@@ -147,7 +154,10 @@ export default function Research() {
         <section className="bg-weave-alt py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">Looking Ahead</p>
+              <div className="inline-flex items-center gap-2">
+                <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">Looking Ahead</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 {pages.research.futureSection.title}
               </h2>

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Compass, FileText, GraduationCap, Users, Wrench } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
 import { pages } from '../data/pages';
@@ -50,7 +50,10 @@ export default function About() {
         <section className="bg-weave-alt border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">01 / Education</p>
+              <div className="inline-flex items-center gap-2">
+                <GraduationCap className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">01 / Education</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 Academic Background
               </h2>
@@ -90,7 +93,10 @@ export default function About() {
         <section className="bg-weave-base border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">02 / Toolkit</p>
+              <div className="inline-flex items-center gap-2">
+                <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">02 / Toolkit</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 Technical Skills
               </h2>
@@ -125,7 +131,10 @@ export default function About() {
         <section className="bg-weave-alt border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">03 / Perspective</p>
+              <div className="inline-flex items-center gap-2">
+                <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">03 / Perspective</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 Beyond Academics
               </h2>
@@ -152,7 +161,10 @@ export default function About() {
         <section className="bg-weave-base border-b border-hairline py-16 md:py-20">
           <div className="framer-container">
             <Reveal>
-              <p className="framer-eyebrow">04 / On the Reading List</p>
+              <div className="inline-flex items-center gap-2">
+                <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">04 / On the Reading List</p>
+              </div>
               <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.025em] text-ink md:text-[36px]">
                 What I Am Exploring
               </h2>
@@ -199,6 +211,7 @@ export default function About() {
                     rel="noopener noreferrer"
                     className="titanium-btn-primary shrink-0"
                   >
+                    <FileText className="h-4 w-4" aria-hidden="true" />
                     <span>View Resume (PDF)</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>

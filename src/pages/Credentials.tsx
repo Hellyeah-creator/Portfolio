@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, ArrowUpRight } from 'lucide-react';
+import { ArrowUpDown, ArrowUpRight, Award, FileText } from 'lucide-react';
 import { CertificateModal } from '../components/CertificateModal';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
@@ -55,7 +55,10 @@ export default function Credentials() {
           <div className="hero-ambient" aria-hidden="true" />
           <div className="framer-container relative z-10">
             <Reveal immediate>
-              <p className="framer-eyebrow">{pages.credentials.header.eyebrow}</p>
+              <div className="inline-flex items-center gap-2">
+                <Award className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <p className="framer-eyebrow">{pages.credentials.header.eyebrow}</p>
+              </div>
               <h1 className="mt-4 font-serif text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[48px] lg:text-[54px]">
                 {pages.credentials.header.title}
               </h1>
@@ -171,8 +174,9 @@ export default function Credentials() {
                                 href={resolveAsset(cert.pdfUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-mono text-[12px] text-muted transition-colors hover:text-ink"
+                                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-ink"
                               >
+                                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Download PDF</span>
                                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                               </a>
