@@ -20,24 +20,19 @@ interface OrbitConfig {
   startPhase: number;
 }
 
-// Three clean, balanced intersecting elliptical orbits (2 evenly spaced nodes per orbit)
-const CX = 460;
-const CY = 280;
+// Six identical elliptical orbits equally spaced every 30° (0°, 30°, 60°, 90°, 120°, 150°)
+const STAGE_W = 720;
+const STAGE_H = 620;
+const CX = STAGE_W / 2;
+const CY = STAGE_H / 2;
 
 const ORBITS: OrbitConfig[] = [
-  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: 0.25 },
-  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: Math.PI + 0.25 },
-  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: 1.1 },
-  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: Math.PI + 1.1 },
-  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: 2.15 },
-  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: Math.PI + 2.15 },
-];
-
-// Unique visual ellipse rings (renders 3 clean orbits instead of 6)
-const VISUAL_ORBITS = [
-  { rx: 370, ry: 118, angleDeg: 0, nodeIndices: [0, 1] },
-  { rx: 345, ry: 126, angleDeg: 24, nodeIndices: [2, 3] },
-  { rx: 335, ry: 124, angleDeg: -24, nodeIndices: [4, 5] },
+  { rx: 285, ry: 108, angleDeg: 0, speed: 0.13, startPhase: 0.1 },
+  { rx: 285, ry: 108, angleDeg: 30, speed: -0.115, startPhase: 1.15 },
+  { rx: 285, ry: 108, angleDeg: 60, speed: 0.105, startPhase: 2.2 },
+  { rx: 285, ry: 108, angleDeg: 90, speed: -0.125, startPhase: 3.25 },
+  { rx: 285, ry: 108, angleDeg: 120, speed: 0.11, startPhase: 4.3 },
+  { rx: 285, ry: 108, angleDeg: 150, speed: -0.12, startPhase: 5.35 },
 ];
 
 function getOrbitPoint(cfg: OrbitConfig, t: number) {
@@ -103,8 +98,8 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
       const h = stage.clientHeight;
       if (w === 0 || h === 0) return;
 
-      const scaleX = w / 920;
-      const scaleY = h / 560;
+      const scaleX = w / STAGE_W;
+      const scaleY = h / STAGE_H;
 
       for (let i = 0; i < items.length; i++) {
         const el = nodeRefs.current[i];
@@ -116,10 +111,11 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
         const py = pt.y * scaleY;
         const isHovered = hoveredRef.current === i;
 
+        // Keep every pill readable above the sphere while conveying depth with subtle scale/opacity
         const norm = (pt.depth + 1) / 2;
-        const nodeScale = isHovered ? 1.08 : 0.88 + norm * 0.16;
-        const opacity = isHovered ? 1 : 0.72 + norm * 0.28;
-        const zIndex = isHovered ? 50 : pt.depth >= 0 ? 28 : 8;
+        const nodeScale = isHovered ? 1.08 : 0.92 + norm * 0.12;
+        const opacity = isHovered ? 1 : 0.86 + norm * 0.14;
+        const zIndex = isHovered ? 50 : 22 + Math.round(norm * 10);
 
         el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${nodeScale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -171,33 +167,33 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
 
   return (
     <div>
-      {/* DESKTOP / TABLET: Astronomical Wireframe Globe + All Portfolio Orbits */}
+      {/* DESKTOP / TABLET: Symmetric 6-Orbit Glass Pearl Composition */}
       <div
         ref={stageRef}
-        className="relative mx-auto hidden h-[500px] w-full max-w-[920px] md:block lg:h-[560px]"
+        className="relative mx-auto hidden h-[560px] w-full max-w-[720px] md:block lg:h-[620px]"
       >
-        {/* Three clean intersecting elliptical orbital paths */}
+        {/* Six equally-angled intersecting elliptical orbits (every 30°) */}
         <svg
-          viewBox="0 0 920 560"
+          viewBox={`0 0 ${STAGE_W} ${STAGE_H}`}
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {VISUAL_ORBITS.map((orbit, idx) => {
-            const active =
-              hoveredIdx !== null && orbit.nodeIndices.includes(hoveredIdx);
+          {items.map((item, idx) => {
+            const cfg = ORBITS[idx % ORBITS.length];
+            const active = hoveredIdx === idx;
             return (
               <ellipse
-                key={idx}
+                key={item.to}
                 cx={CX}
                 cy={CY}
-                rx={orbit.rx}
-                ry={orbit.ry}
-                transform={`rotate(${orbit.angleDeg} ${CX} ${CY})`}
+                rx={cfg.rx}
+                ry={cfg.ry}
+                transform={`rotate(${cfg.angleDeg} ${CX} ${CY})`}
                 fill="none"
                 stroke={
                   active
-                    ? 'rgba(82, 120, 199, 0.68)'
+                    ? 'rgba(82, 120, 199, 0.72)'
                     : 'rgba(124, 142, 172, 0.34)'
                 }
                 strokeWidth={active ? 1.7 : 1}
