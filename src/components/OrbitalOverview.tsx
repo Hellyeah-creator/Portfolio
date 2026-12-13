@@ -20,17 +20,24 @@ interface OrbitConfig {
   startPhase: number;
 }
 
-// Six distinct criss-crossing elliptical orbits in a 920 x 560 coordinate system
+// Three clean, balanced intersecting elliptical orbits (2 evenly spaced nodes per orbit)
 const CX = 460;
 const CY = 280;
 
 const ORBITS: OrbitConfig[] = [
-  { rx: 380, ry: 120, angleDeg: -10, speed: 0.14, startPhase: 0.15 },
-  { rx: 355, ry: 130, angleDeg: 22, speed: -0.115, startPhase: 1.45 },
-  { rx: 320, ry: 145, angleDeg: -38, speed: 0.105, startPhase: 2.65 },
-  { rx: 335, ry: 112, angleDeg: 44, speed: -0.125, startPhase: 3.85 },
-  { rx: 285, ry: 170, angleDeg: -72, speed: 0.095, startPhase: 4.9 },
-  { rx: 365, ry: 96, angleDeg: 4, speed: -0.105, startPhase: 5.75 },
+  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: 0.25 },
+  { rx: 370, ry: 118, angleDeg: 0, speed: 0.12, startPhase: Math.PI + 0.25 },
+  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: 1.1 },
+  { rx: 345, ry: 126, angleDeg: 24, speed: -0.1, startPhase: Math.PI + 1.1 },
+  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: 2.15 },
+  { rx: 335, ry: 124, angleDeg: -24, speed: 0.095, startPhase: Math.PI + 2.15 },
+];
+
+// Unique visual ellipse rings (renders 3 clean orbits instead of 6)
+const VISUAL_ORBITS = [
+  { rx: 370, ry: 118, angleDeg: 0, nodeIndices: [0, 1] },
+  { rx: 345, ry: 126, angleDeg: 24, nodeIndices: [2, 3] },
+  { rx: 335, ry: 124, angleDeg: -24, nodeIndices: [4, 5] },
 ];
 
 function getOrbitPoint(cfg: OrbitConfig, t: number) {
@@ -54,44 +61,18 @@ function WireframeGlobe({ sizeClass }: { sizeClass: string }) {
       className={`relative flex items-center justify-center rounded-full ${sizeClass}`}
       style={{
         background:
-          'radial-gradient(circle at 30% 26%, #FFFFFF 0%, #EBF1FA 28%, #C4D2E8 64%, #8FA3C4 100%)',
+          'radial-gradient(circle at 30% 26%, #FFFFFF 0%, #F1F5FB 32%, #CFDCEF 68%, #9EB2D1 100%)',
         boxShadow:
-          '0 26px 52px -18px rgba(32, 39, 51, 0.28), 0 0 64px 8px rgba(96, 142, 224, 0.18), inset -14px -16px 32px rgba(58, 84, 134, 0.34), inset 8px 8px 18px rgba(255, 255, 255, 0.92)',
-        border: '1px solid rgba(255, 255, 255, 0.8)',
+          '0 24px 48px -18px rgba(32, 39, 51, 0.24), 0 0 58px 8px rgba(108, 148, 224, 0.16), inset -12px -14px 28px rgba(68, 96, 150, 0.26), inset 8px 8px 18px rgba(255, 255, 255, 0.94)',
+        border: '1px solid rgba(255, 255, 255, 0.85)',
       }}
     >
-      {/* Latitude / Longitude Architectural Meridian Grid */}
-      <svg
-        viewBox="0 0 200 200"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full rounded-full opacity-75"
-      >
-        {/* Equator & latitude rings */}
-        <ellipse cx="100" cy="100" rx="99" ry="30" fill="none" stroke="rgba(42,60,96,0.28)" strokeWidth="0.9" />
-        <ellipse cx="100" cy="68" rx="93" ry="20" fill="none" stroke="rgba(42,60,96,0.2)" strokeWidth="0.8" />
-        <ellipse cx="100" cy="132" rx="93" ry="20" fill="none" stroke="rgba(42,60,96,0.2)" strokeWidth="0.8" />
-        <ellipse cx="100" cy="40" rx="74" ry="12" fill="none" stroke="rgba(42,60,96,0.16)" strokeWidth="0.7" />
-        <ellipse cx="100" cy="160" rx="74" ry="12" fill="none" stroke="rgba(42,60,96,0.16)" strokeWidth="0.7" />
-
-        {/* Slowly rotating longitude meridians */}
-        <motion.g
-          style={{ originX: '100px', originY: '100px' }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
-        >
-          <ellipse cx="100" cy="100" rx="28" ry="99" fill="none" stroke="rgba(42,60,96,0.26)" strokeWidth="0.85" />
-          <ellipse cx="100" cy="100" rx="58" ry="99" fill="none" stroke="rgba(42,60,96,0.22)" strokeWidth="0.85" />
-          <ellipse cx="100" cy="100" rx="84" ry="99" fill="none" stroke="rgba(42,60,96,0.18)" strokeWidth="0.8" />
-          <line x1="100" y1="1" x2="100" y2="199" stroke="rgba(42,60,96,0.24)" strokeWidth="0.8" />
-        </motion.g>
-      </svg>
-
       {/* Soft glass specular crescent */}
       <div
         className="pointer-events-none absolute top-[15%] left-[18%] h-[24%] w-[34%] -rotate-35 rounded-full"
         style={{
           background:
-            'radial-gradient(ellipse, rgba(255,255,255,0.88) 0%, transparent 72%)',
+            'radial-gradient(ellipse, rgba(255,255,255,0.92) 0%, transparent 72%)',
         }}
       />
     </motion.div>
@@ -195,31 +176,31 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
         ref={stageRef}
         className="relative mx-auto hidden h-[500px] w-full max-w-[920px] md:block lg:h-[560px]"
       >
-        {/* Intersecting tilted orbital paths */}
+        {/* Three clean intersecting elliptical orbital paths */}
         <svg
           viewBox="0 0 920 560"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {items.map((item, idx) => {
-            const cfg = ORBITS[idx % ORBITS.length];
-            const active = hoveredIdx === idx;
+          {VISUAL_ORBITS.map((orbit, idx) => {
+            const active =
+              hoveredIdx !== null && orbit.nodeIndices.includes(hoveredIdx);
             return (
               <ellipse
-                key={item.to}
+                key={idx}
                 cx={CX}
                 cy={CY}
-                rx={cfg.rx}
-                ry={cfg.ry}
-                transform={`rotate(${cfg.angleDeg} ${CX} ${CY})`}
+                rx={orbit.rx}
+                ry={orbit.ry}
+                transform={`rotate(${orbit.angleDeg} ${CX} ${CY})`}
                 fill="none"
                 stroke={
                   active
-                    ? 'rgba(82, 120, 199, 0.72)'
-                    : 'rgba(116, 134, 164, 0.34)'
+                    ? 'rgba(82, 120, 199, 0.68)'
+                    : 'rgba(124, 142, 172, 0.34)'
                 }
-                strokeWidth={active ? 1.8 : 1.05}
+                strokeWidth={active ? 1.7 : 1}
                 style={{ transition: 'stroke 240ms ease, stroke-width 240ms ease' }}
               />
             );
