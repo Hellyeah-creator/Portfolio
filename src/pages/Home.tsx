@@ -194,10 +194,6 @@ export default function Home() {
                         </span>
                       </div>
                     )}
-                    <div className="pointer-events-none absolute right-5 bottom-4 left-5 z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.06em] uppercase text-faint">
-                      <span>VIT · CHENNAI</span>
-                      <span>CGPA {profile.cgpa}</span>
-                    </div>
                   </div>
                   </div>
                 </Reveal>
