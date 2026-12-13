@@ -114,13 +114,13 @@ export default function Contact() {
                         <Mail className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-3">
-                          <span className="framer-eyebrow text-[10px] text-muted">
-                            {pages.contact.labels.email}
-                          </span>
+                        <p className="framer-eyebrow text-[10px] text-muted">
+                          {pages.contact.labels.email}
+                        </p>
+                        <div className="mt-1 flex items-center gap-2.5">
                           <a
                             href={`mailto:${profile.email}`}
-                            className="break-all font-sans text-[19px] font-medium leading-[1.25] text-ink transition-colors hover:text-accent sm:text-[22px]"
+                            className="break-all font-serif text-[23px] font-normal leading-[1.2] text-ink transition-colors hover:text-accent sm:text-[26px]"
                           >
                             {profile.email}
                           </a>
@@ -128,7 +128,7 @@ export default function Contact() {
                             type="button"
                             onClick={handleCopyEmail}
                             aria-label={copied ? 'Email copied' : 'Copy email address'}
-                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-muted transition-colors hover:bg-[#E9EFF8] hover:text-accent"
+                            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted transition-colors hover:bg-[#E9EFF8] hover:text-accent"
                           >
                             {copied ? (
                               <Check className="h-4 w-4 text-accent" aria-hidden="true" />
