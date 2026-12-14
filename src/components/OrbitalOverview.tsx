@@ -104,6 +104,7 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
       const h = stage.clientHeight;
       if (w === 0 || h === 0) return;
 
+      const isMobile = w < 640;
       const scaleX = w / STAGE_W;
       const scaleY = h / STAGE_H;
 
@@ -113,13 +114,15 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
 
         const cfg = ORBITS[i % ORBITS.length];
         const pt = getOrbitPoint(cfg, phasesRef.current[i]);
-        const px = pt.x * scaleX;
-        const py = pt.y * scaleY;
+        // Slightly pull outer edges inward on narrow phones so pills never clip
+        const px = CX * scaleX + (pt.x - CX) * scaleX * (isMobile ? 0.84 : 1);
+        const py = CY * scaleY + (pt.y - CY) * scaleY * (isMobile ? 0.88 : 1);
         const isHovered = hoveredRef.current === i;
 
-        // Keep every pill readable above the sphere while conveying depth with subtle scale/opacity
         const norm = (pt.depth + 1) / 2;
-        const nodeScale = isHovered ? 1.08 : 0.92 + norm * 0.12;
+        const baseScale = isMobile ? 0.72 : 0.92;
+        const range = isMobile ? 0.1 : 0.12;
+        const nodeScale = isHovered ? (isMobile ? 0.86 : 1.08) : baseScale + norm * range;
         const opacity = isHovered ? 1 : 0.86 + norm * 0.14;
         const zIndex = isHovered ? 50 : 22 + Math.round(norm * 10);
 
@@ -173,10 +176,10 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
 
   return (
     <div>
-      {/* DESKTOP / TABLET: Clean 3-Orbit Glass Pearl Composition */}
+      {/* ALL SCREENS (Desktop, Tablet & Phone): Clean 3-Orbit Glass Pearl Composition */}
       <div
         ref={stageRef}
-        className="relative mx-auto hidden h-[500px] w-full max-w-[920px] md:block lg:h-[560px]"
+        className="relative mx-auto h-[290px] w-full max-w-[920px] sm:h-[380px] md:h-[500px] lg:h-[560px]"
       >
         {/* Three clean intersecting elliptical orbital paths */}
         <svg
@@ -209,9 +212,9 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
           })}
         </svg>
 
-        {/* Central Metallic Wireframe Globe */}
+        {/* Central Glass Pearl Sphere */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-[18] -translate-x-1/2 -translate-y-1/2">
-          <WireframeGlobe sizeClass="h-44 w-44 lg:h-56 lg:w-56" />
+          <WireframeGlobe sizeClass="h-24 w-24 sm:h-32 sm:w-32 md:h-44 md:w-44 lg:h-56 lg:w-56" />
         </div>
 
         {/* Orbiting Planet Nodes + Compact Glass Label Pills */}
@@ -295,37 +298,30 @@ export function OrbitalOverview({ items }: { items: OrbitalItem[] }) {
         })}
       </div>
 
-      {/* MOBILE: Central wireframe globe + readable grid of ALL portfolio sections */}
-      <div className="flex flex-col items-center gap-8 md:hidden">
-        <WireframeGlobe sizeClass="h-36 w-36" />
-
-        <div className="grid w-full gap-3.5 sm:grid-cols-2">
-          {items.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="group flex flex-col justify-between border border-hairline bg-white/92 p-5 shadow-[0_6px_20px_-14px_rgba(32,39,51,0.14)] transition-colors hover:border-accent"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="framer-eyebrow text-[10px]">
-                    {item.index} / {item.eyebrow}
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-faint group-hover:text-accent" aria-hidden="true" />
-                </div>
-                <h3 className="mt-2 font-serif text-[21px] font-normal text-ink group-hover:text-accent">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 font-sans text-[12.5px] leading-[1.6] text-muted">
-                  {item.description}
-                </p>
+      {/* MOBILE: Compact quick-tap links grid below the live 3-orbit visual */}
+      <div className="mt-6 grid w-full grid-cols-2 gap-3 sm:gap-3.5 md:hidden">
+        {items.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className="group flex flex-col justify-between border border-hairline bg-white/92 p-4 shadow-[0_6px_20px_-14px_rgba(32,39,51,0.14)] transition-colors hover:border-accent"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="framer-eyebrow text-[9.5px]">
+                  {item.index}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-faint group-hover:text-accent" aria-hidden="true" />
               </div>
-              <p className="mt-3 font-mono text-[10.5px] font-medium text-accent">
-                {item.meta} →
-              </p>
-            </Link>
-          ))}
-        </div>
+              <h3 className="mt-1.5 font-serif text-[18px] font-normal text-ink group-hover:text-accent">
+                {item.title}
+              </h3>
+            </div>
+            <p className="mt-2 font-mono text-[10px] font-medium text-accent">
+              {item.meta} →
+            </p>
+          </Link>
+        ))}
       </div>
     </div>
   );
