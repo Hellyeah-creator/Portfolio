@@ -48,7 +48,10 @@ export function Navbar() {
           className="group flex min-w-0 flex-col leading-tight focus-visible:outline-accent"
         >
           <span className="truncate font-serif text-[22px] font-normal tracking-[-0.02em] text-ink transition-colors group-hover:text-accent sm:text-[26px]">
-            {profile.name}
+            Suyash{' '}
+            <span className="font-cursive font-normal tracking-normal">
+              Srivastava
+            </span>
           </span>
           <span className="mt-0.5 truncate font-sans text-[11px] font-normal text-muted">
             {profile.introLabel}

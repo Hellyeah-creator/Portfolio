@@ -231,7 +231,10 @@ export default function Contact() {
                 <div>
                   <Link to="/" className="inline-block">
                     <h3 className="font-serif text-[26px] font-normal leading-[1.2] tracking-[-0.02em] text-ink transition-colors hover:text-accent">
-                      {profile.name}
+                      Suyash{' '}
+                      <span className="font-cursive font-normal tracking-normal">
+                        Srivastava
+                      </span>
                     </h3>
                   </Link>
                   <p className="mt-1.5 font-sans text-[13px] text-muted">
